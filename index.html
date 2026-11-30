@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Roy Rojas · Psicólogo y Docente</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lato:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
+</head>
+
+<body>
+  <!-- ==============   ENCABEZADO: logo y menú =============== -->
+  <header class="bar">
+    <div class="wrap top">
+      <a class="logo" href="#" aria-label="Roy Rojas, inicio"><img src="media/img/logo-personal.JPEG"
+          alt="Logo de Roy Rojas"><span><b>Roy Rojas</b><i>Psicólogo y Docente</i></span></a>
+      <nav aria-label="Principal"><a class="on" href="#">Inicio</a>
+        <a href="Área_profesional.html">Área profesional</a>
+        <a href="Área_cultural.html">Área cultural</a>
+        <a href="Convergencias.html">Convergencias</a>
+        <a href="Blog.html">Blog</a>
+        <a href="#">Sobre mí</a>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" aria-label="Buscar">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-4-4" />
+        </svg>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <img class="art" src="media/img/imagen hero.png"
+      alt="Imagen de fondo del hero: un collage de elementos que representan la psicología, la educación, el arte y la cultura">
+    <div class="wrap">
+      <!-- Cubo 3D: cara 0 = bienvenida; las caras 1-3 se llenan con JS copiando las tarjetas de las áreas -->
+      <div class="cubewrap">
+        <div class="cube" id="cube">
+          <div class="face fa0">
+            <div class="txt">
+              <h1>Bienvenidos <em>a mi portal</em></h1>
+              <p>Un espacio de encuentro entre la psicología, la educación, el arte y la cultura. Exploramos, analizamos
+                y
+                convergemos para comprender mejor la <i>mente humana</i> y sus <i>expresiones</i>.</p>
+              <div class="btns"><a class="btn fill" href="#areas">Explora el portal →</a><a class="btn" href="#">Conoce
+                  más
+                  sobre mí</a></div>
+            </div>
+          </div>
+          <div class="face fa1"></div>
+          <div class="face fa2"></div>
+          <div class="face fa3"></div>
+        </div>
+        <div class="cube-shadow" aria-hidden="true"></div>
+        <div class="cube-nav" role="group" aria-label="Secciones del portal">
+          <button type="button" aria-label="Bienvenida"><span class="bar"></span></button>
+          <button type="button" aria-label="Profesional"><span class="bar"></span></button>
+          <button type="button" aria-label="Cultural"><span class="bar"></span></button>
+          <button type="button" aria-label="Convergencias"><span class="bar"></span></button>
+        </div>
+      </div>
+      <!-- Cita de Freud (derecha del hero) -->
+      <blockquote class="q">
+        <span class="quote-mark">“</span>
+        La mente es como un iceberg, flota con una séptima parte a la vista.
+        <span class="quote-mark">”</span>
+
+        <cite>— Sigmund Freud —</cite>
+      </blockquote>
+    </div>
+  </section>
+  <!-- ===== CONTENIDO PRINCIPAL ===== -->
+  <main class="wrap wide">
+    <h2>Explora las tres áreas principales</h2>
+    <!-- Tarjetas de las 3 áreas -->
+    <div class="areas" id="areas">
+      <article class="card a1"><img class="art" src="media/img/area-profesional.JPEG"
+          alt="Imagen de la sección profesional: un psicólogo con bata blanca y un estetoscopio en el cuello, sentado frente a un escritorio con libros y una computadora ">
+        <h3><img src="media/img/titulo-area-profesional.png" alt="Área profesional"></h3>
+        <div class="cb"><small>Clínica y Docencia</small>
+          <p>Recursos pedagógicos, gabinete de psicología, artículos clínicos e historia de la disciplina.</p><a
+            class="btn-area" href="Área_profesional.html"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor"
+              stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="15" y1="86" x2="85" y2="86" />
+              <rect x="18" y="76" width="64" height="6" />
+              <polygon points="50,12 15,36 85,36" />
+              <line x1="15" y1="42" x2="85" y2="42" />
+              <rect x="22" y="42" width="8" height="30" />
+              <rect x="37" y="42" width="8" height="30" />
+              <rect x="52" y="42" width="8" height="30" />
+              <rect x="67" y="42" width="8" height="30" />
+            </svg>Explorar área</a>
+        </div>
+      </article>
+      <article class="card a2"><img class="art" src="media/img/area-cultural.JPEG"
+          alt="Área cultural con imagen de un libro abierto y un lápiz">
+        <h3><img src="media/img/titulo-area-cultural.png" alt="Área cultural"></h3>
+        <div class="cb"><small>Arte, Literatura, Cine y Música</small>
+          <p>Análisis, crítica y divulgación sobre el arte, la literatura, el cine y la música desde una mirada
+            psicológica.</p><a class="btn-area" href="Área_cultural.html"><svg viewBox="0 0 100 100" fill="none"
+              stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="10" y1="90" x2="90" y2="90" />
+              <circle cx="50" cy="42" r="30" />
+              <circle cx="50" cy="42" r="22" />
+              <circle cx="50" cy="42" r="5" fill="currentColor" />
+              <circle cx="50" cy="22" r="5" fill="currentColor" />
+              <circle cx="67" cy="32" r="5" fill="currentColor" />
+              <circle cx="67" cy="52" r="5" fill="currentColor" />
+              <circle cx="50" cy="62" r="5" fill="currentColor" />
+              <circle cx="33" cy="52" r="5" fill="currentColor" />
+              <circle cx="33" cy="32" r="5" fill="currentColor" />
+            </svg>Explorar área</a>
+        </div>
+      </article>
+      <article class="card a3"><img class="art" src="media/img/convergencias.JPEG"
+          alt="area convergencias con imagen de un cerebro con engranajes y un fondo de colores">
+        <h3><img src="media/img/titulo-area-convergencias.png"
+            alt="Área convergencias con imagen de un cerebro con engranajes y un fondo de colores"></h3>
+        <div class="cb"><small>Disidencias y Curiosidades</small>
+          <p>Encuentros entre psicología, ciencias, arte, literatura, cine y música. Hitos históricos y análisis
+            críticos.
+          </p><a class="btn-area" href="Convergencias.html"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor"
+              stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="50" cy="50" r="6" fill="currentColor" />
+              <path d="M50 50V15M50 50L80 30M50 50L85 65M50 50L65 85M50 50L35 85M50 50L15 65M50 50L20 30M50 50L35 15" />
+              <circle cx="50" cy="15" r="6" />
+              <circle cx="80" cy="30" r="6" />
+              <circle cx="85" cy="65" r="6" />
+              <circle cx="65" cy="85" r="6" />
+              <circle cx="35" cy="85" r="6" />
+              <circle cx="15" cy="65" r="6" />
+              <circle cx="20" cy="30" r="6" />
+              <circle cx="35" cy="15" r="6" />
+            </svg>Explorar área</a>
+        </div>
+      </article>
+    </div>
+    <!-- Convergencias destacadas (video) -->
+    <section class="band" id="convergencias">
+      <h4>Convergencias Destacadas</h4>
+      <article class="vcard">
+        <div class="vframe"><button class="vplay" type="button" aria-label="Reproducir el video"><img
+              src="media/img/dali-walt-destino.png" alt="Destino — El día que el Surrealismo se dibujó en Disney"><span
+              class="play">▶</span></button></div>
+        <div class="vtxt"><small>ARTÍCULO DESTACADO</small>
+          <h5>Destino — El día que el Surrealismo se dibujó en Disney</h5>
+          <p>Un análisis de cómo la psicología del sueño de Dalí convergió con la maquinaria de fantasía de Disney.</p>
+          <div class="vact"><a class="btn blue" href="#">Leer análisis →</a><a class="ytlink"
+              href="https://www.youtube.com/watch?v=w38cerphic4" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+          </div>
+        </div>
+      </article>
+      <div class="dots"><b>●</b> ● ● ●</div>
+    </section>
+    <!-- Cita de Jung y recursos destacados -->
+    <div class="bottom">
+      <section>
+        <blockquote class="quote">El inconsciente habla en imágenes; el arte, la literatura y el cine son sus lenguajes
+          más antiguos.<cite>— Carl G. Jung</cite><img src="media/img/ojo.JPEG" alt="Ojo de Jung"></blockquote>
+      </section>
+      <aside id="recursos">
+        <h4>Recursos Destacados</h4>
+        <ul class="res">
+          <li>Guías de estudio <a href="#">Descargar</a></li>
+          <li>Rúbricas de evaluación <a href="#">Descargar</a></li>
+          <li>Agenda tu cita <a href="#">Agendar</a></li>
+          <li>Puntos de contacto <a href="#">Ver más</a></li>
+        </ul>
+      </aside>
+    </div>
+
+  </main>
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer>
+    <div class="wrap"><span>Comprender el arte es comprender la mente; comprender la mente es comprender la
+        humanidad.</span><b>Roy Rojas</b></div>
+  </footer>
+  <!-- Script del video de YouTube -->
+  <script>document.querySelector('.vplay').addEventListener('click', function () { var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/w38cerphic4?autoplay=1&rel=0'; f.title = 'Salvador Dalí y Walt Disney - Destino'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; this.parentNode.replaceChild(f, this) })</script>
+  <!-- ===== SCRIPT DEL CUBO: clona las tarjetas y controla el giro (el tiempo por cara se cambia en styles.css) ===== -->
+  <script>
+      (function () {
+        var cube = document.getElementById('cube'); if (!cube) return;
+        cube.classList.add('js');
+        var faces = [].slice.call(cube.querySelectorAll('.face'));
+        var btns = [].slice.call(document.querySelectorAll('.cube-nav button'));
+        var nav = document.querySelector('.cube-nav');
+        // Copia las 3 tarjetas de "Explora las tres áreas" dentro de las caras 1, 2 y 3
+        [].slice.call(document.querySelectorAll('.areas .card')).forEach(function (card, i) {
+          if (faces[i + 1]) faces[i + 1].appendChild(card.cloneNode(true));
+        });
+        var n = 0, cur = 0;
+        function show() {
+          faces.forEach(function (f, i) {
+            f.classList.toggle('on', i === cur);
+            f.toggleAttribute('inert', i !== cur);
+            f.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
+          });
+          btns.forEach(function (b, i) {
+            b.classList.toggle('on', i === cur);
+            b.setAttribute('aria-current', i === cur ? 'true' : 'false');
+          });
+        }
+        function go(i) {
+          i = (i + 4) % 4; if (i === cur) return;
+          var d = (i - cur + 4) % 4; if (d === 3) d = -1;   // camino más corto
+          n += d; cur = i;
+          cube.style.setProperty('--ry', (-90 * n) + 'deg');
+          show();
+        }
+        btns.forEach(function (b, i) { b.addEventListener('click', function () { go(i); }); });
+        // Al terminar la barra de progreso de la pestaña activa, pasa a la siguiente cara
+        nav.addEventListener('animationend', function (e) {
+          if (e.target.classList.contains('bar')) go(cur + 1);
+        });
+        show();
+      })();
+  </script>
+</body>
+
+</html>

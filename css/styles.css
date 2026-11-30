@@ -1,0 +1,1048 @@
+    /* ==========================================================
+       1. VARIABLES DE COLOR Y ESTILOS BASE
+       ========================================================== */
+
+    :root {
+        --bg: #07090d;
+        --panel: #0d1118;
+        --line: #232a36;
+        --text: #ece6da;
+        --muted: #a8a59e;
+        --gold: #e9a54b;
+        --blue: #58a8da;
+        --green: #3fbf98;
+        --serif: "Cormorant Garamond", Georgia, serif;
+        --sans: Lato, system-ui, sans-serif;
+        color-scheme: dark;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.55 var(--sans)
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none
+    }
+
+    a:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px
+    }
+
+    /* ==========================================================
+       2. LAYOUT GENERAL (contenedores)
+       ========================================================== */
+
+    .wrap {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 20px
+    }
+
+    .wide {
+        max-width: 1400px;
+        padding: 0 28px
+    }
+
+    /* ==========================================================
+       3. BARRA SUPERIOR: logo y menú de navegación
+       ========================================================== */
+
+    .bar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: linear-gradient(90deg, #040507 0%, #0c1017 35%, #1a222e 70%, #2b3647 100%);
+        border-bottom: 1px solid #2f3a4b;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, .55)
+    }
+
+    .top {
+        max-width: none;
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        padding: 9px 20px 9px 12px
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px
+    }
+
+    .logo img {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: block
+    }
+
+    .logo b {
+        display: block;
+        font: 500 38px/1 var(--serif);
+        letter-spacing: -.04em;
+        color: #f0dcb6
+    }
+
+    .logo i {
+        display: block;
+        margin-top: 3px;
+        font: 500 16px/1.1 var(--serif);
+        font-style: normal;
+        color: var(--gold)
+    }
+
+    nav {
+        margin-left: auto;
+        padding-right: 6px;
+        display: flex;
+        gap: 26px;
+        font-size: 11.5px;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        align-items: center
+    }
+
+    nav a {
+        padding: 5px 0;
+        border-bottom: 1.5px solid transparent
+    }
+
+    nav a:hover,
+    nav a.on {
+        border-color: var(--gold)
+    }
+
+    /* ==========================================================
+       4. HERO: fondo, título, texto, botones y cita
+       ========================================================== */
+
+    .hero {
+        display: grid;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line)
+    }
+
+    .hero .art {
+        grid-area: 1/1;
+        justify-self: end;
+        width: 72%;
+        max-width: 1250px;
+        height: auto;
+        display: block;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
+        mask-image: linear-gradient(90deg, transparent, #000 22%)
+    }
+
+    .hero .wrap {
+        grid-area: 1/1;
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+        max-width: 1160px;
+        justify-self: center;
+        align-self: center;
+        align-items: center;
+        padding-top: 30px;
+        padding-bottom: 30px
+    }
+
+    .txt {
+        max-width: 420px;
+        margin-top: 10px;
+        padding-left: 0
+    }
+
+    h1 {
+        font: 600 38px/1.1 var(--serif);
+        margin-bottom: 16px
+    }
+
+    h1 em {
+        font-style: normal;
+        color: var(--gold)
+    }
+
+    .txt p {
+        color: #cdc8be;
+        margin-bottom: 22px;
+        font-size: 14.5px
+    }
+
+    .txt p i {
+        font-style: normal;
+        color: var(--blue)
+    }
+
+    .btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap
+    }
+
+    .btn {
+        padding: 9px 18px;
+        border-radius: 6px;
+        border: 1px solid var(--gold);
+        font-size: 13.5px
+    }
+
+    .btn.fill {
+        background: var(--gold);
+        color: #1b1206;
+        font-weight: 700
+    }
+
+    .q {
+    position: absolute;
+    right: 20px;
+    top: 38%;
+    width: 180px;
+    transform: translateY(-35%);
+    font: italic 500 1.35rem/1.35 var(--serif);
+    color: #e8dfce;
+}
+
+.quote-mark{
+    color: var(--gold);
+    font-size: 1.50rem;
+    font-weight: 600;
+    line-height: 0;
+}
+
+    .q cite {
+        display: block;
+        margin-top: 12px;
+        font: 1rem var(--sans);
+        color: var(--muted);
+        font-style: normal
+    }
+
+    /* ==========================================================
+       5. CUBO 3D DEL HERO
+       (tamaño: --w y --h en .cubewrap)
+       ========================================================== */
+
+    .cubewrap {
+        --w: 432px;
+        --h: 360px;
+        --z: calc(var(--w) / 2);
+        justify-self: start;
+        width: var(--w);
+        margin: 6px 0 4px;
+        perspective: 1500px
+    }
+
+    /* --- Cubo: contenedor 3D (no rota; cada cara gira sola, ver .face) --- */
+    .cube {
+        position: relative;
+        width: var(--w);
+        height: var(--h);
+        transform-style: preserve-3d
+    }
+
+    /* --- Caras: fondo translúcido, borde y brillo --- */
+    .face {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        border-radius: 14px;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        transition: transform 1.1s cubic-bezier(.65, .05, .25, 1);
+        background: linear-gradient(150deg, color-mix(in srgb, var(--c) 14%, rgba(7, 9, 13, .38)), rgba(7, 9, 13, .22) 75%);
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent), 0 0 28px color-mix(in srgb, var(--c) 14%, transparent), inset 0 0 40px color-mix(in srgb, var(--c) 6%, transparent)
+    }
+
+    /* --- Color y posición de cada cara (fa0 = bienvenida, fa1-3 = áreas) --- */
+    .fa0 {
+        --c: var(--gold);
+        transform: translateZ(calc(var(--z) * -1)) rotateY(calc(var(--ry, 0deg) + 0deg)) translateZ(var(--z));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 26px 30px
+    }
+
+    .fa1 {
+        --c: var(--blue);
+        transform: translateZ(calc(var(--z) * -1)) rotateY(calc(var(--ry, 0deg) + 90deg)) translateZ(var(--z))
+    }
+
+    .fa2 {
+        --c: var(--gold);
+        transform: translateZ(calc(var(--z) * -1)) rotateY(calc(var(--ry, 0deg) + 180deg)) translateZ(var(--z))
+    }
+
+    .fa3 {
+        --c: var(--green);
+        transform: translateZ(calc(var(--z) * -1)) rotateY(calc(var(--ry, 0deg) + 270deg)) translateZ(var(--z))
+    }
+
+    /* --- Ajustes del texto de bienvenida y de las tarjetas dentro del cubo --- */
+    .fa0 .txt {
+        max-width: none;
+        margin: 0
+    }
+
+    .fa0 h1 {
+        font-size: 34px;
+        margin-bottom: 12px
+    }
+
+    .fa0 .txt p {
+        font-size: 14px;
+        margin-bottom: 18px
+    }
+
+    .face .card {
+        height: 100%;
+        min-height: 0;
+        border: 0;
+        border-radius: inherit;
+        background: transparent
+    }
+
+    /* --- Solo la cara activa es visible y clicable (arregla los clics en las caras de los lados) --- */
+    .cube.js .face {
+        transition: transform 1.1s cubic-bezier(.65, .05, .25, 1), visibility 0s linear 1.1s
+    }
+
+    .cube.js .face:not(.on) {
+        visibility: hidden
+    }
+
+    .cube.js .face.on {
+        visibility: visible;
+        transition-delay: 0s
+    }
+
+    /* --- Sombra bajo el cubo --- */
+    .cube-shadow {
+        width: 80%;
+        height: 22px;
+        margin: 26px auto 0;
+        background: radial-gradient(ellipse at center, color-mix(in srgb, var(--gold) 38%, transparent), transparent 70%);
+        filter: blur(7px)
+    }
+
+    /* --- Rayitas de progreso (también disparan el giro automático) --- */
+    .cube-nav {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px
+    }
+
+    .cube-nav button {
+        flex: 1;
+        padding: 8px 0;
+        background: none;
+        border: 0;
+        text-align: left;
+        cursor: pointer;
+        color: var(--muted);
+        font: 700 11px/1 var(--sans);
+        letter-spacing: .07em;
+        text-transform: uppercase;
+        transition: color .3s
+    }
+
+    .cube-nav button:hover,
+    .cube-nav button.on {
+        color: var(--text)
+    }
+
+    .cube-nav button:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px
+    }
+
+    .cube-nav .bar {
+        display: block;
+        position: relative;
+        overflow: hidden;
+        height: 2px;
+        background: #2a3140
+    }
+
+    .cube-nav .bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--gold);
+        transform: scaleX(0);
+        transform-origin: left
+    }
+
+    /* --- TEMPORIZADOR: cambia 6s por los segundos que quieras por cara --- */
+    .cube-nav .on .bar::after {
+        animation: cubeProgress 6s linear forwards
+    }
+
+    .cubewrap:hover .on .bar::after,
+    .cubewrap:has(:focus-visible) .on .bar::after {
+        animation-play-state: paused
+    }
+
+    @keyframes cubeProgress {
+        to {
+            transform: scaleX(1)
+        }
+    }
+
+    /* --- Cubo: accesibilidad (sin animación si el sistema lo pide) --- */
+    @media (prefers-reduced-motion: reduce) {
+        .cube.js .face {
+            transition: none
+        }
+
+        .cube-nav .on .bar::after {
+            animation: none;
+            transform: scaleX(1)
+        }
+    }
+
+    /* --- Cubo: tablet y celular --- */
+    @media (max-width: 900px) {
+        .cubewrap {
+            justify-self: center
+        }
+    }
+
+    @media (max-width: 520px) {
+        .cubewrap {
+            --w: calc(100vw - 40px);
+            --h: 440px
+        }
+
+        .face .card .art {
+            opacity: .45
+        }
+    }
+
+    /* ==========================================================
+       6. TÍTULO 'EXPLORA LAS TRES ÁREAS'
+       ========================================================== */
+
+    h2 {
+        font: 600 26px var(--serif);
+        text-align: center;
+        margin: 34px 0 20px
+    }
+
+    /* ==========================================================
+       7. TARJETAS DE LAS 3 ÁREAS (el cubo las copia)
+       ========================================================== */
+
+    .areas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px
+    }
+
+    .card {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 42% 1fr;
+        grid-template-rows: auto 1fr;
+        padding: 22px 24px;
+        border-radius: 12px;
+        border: 1px solid color-mix(in srgb, var(--c) 45%, #1a2030);
+        background: #0b0f15;
+        min-height: 340px
+    }
+
+    .card .art {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 76%;
+        width: auto;
+        max-width: none;
+        pointer-events: none;
+        -webkit-mask-image: linear-gradient(to right, #000 62%, transparent 80%), linear-gradient(to bottom, transparent, #000 14%);
+        -webkit-mask-composite: source-in;
+        mask-image: linear-gradient(to right, #000 62%, transparent 80%), linear-gradient(to bottom, transparent, #000 14%);
+        mask-composite: intersect
+    }
+
+    .card h3 {
+        grid-column: 1/-1;
+        position: relative;
+        margin: 0 0 14px
+    }
+
+    .card h3 img {
+        display: block;
+        width: 100%;
+        max-width: 340px;
+        height: auto
+    }
+
+    .card .cb {
+        grid-column: 2;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-height: 0
+    }
+
+    .card small {
+        display: block;
+        color: #b9b5ac;
+        font-size: 14px;
+        margin-bottom: 10px
+    }
+
+    .card p {
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: #d6d1c7;
+        margin-bottom: 14px;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, .6)
+    }
+
+    .card .btn-area {
+        margin-top: auto;
+        align-self: flex-end
+    }
+
+    .btn-area {
+        margin-top: auto;
+        align-self: flex-end
+    }
+
+    .btn-area {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
+        transition: .3s;
+        background: linear-gradient(135deg, var(--b1), var(--b2))
+    }
+
+    .btn-area:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .5)
+    }
+
+    .btn-area svg {
+        width: 28px;
+        height: 28px;
+        flex-shrink: 0
+    }
+
+    .a1 .btn-area {
+        --b1: #3b5b7c;
+        --b2: #28435e
+    }
+
+    .a2 .btn-area {
+        --b1: #8b4b4b;
+        --b2: #6b3030
+    }
+
+    .a3 .btn-area {
+        --b1: #8b7355;
+        --b2: #6b563f
+    }
+
+    .a1 {
+        --c: var(--blue)
+    }
+
+    .a2 {
+        --c: var(--gold)
+    }
+
+    .a3 {
+        --c: var(--green)
+    }
+
+    /* ==========================================================
+       8. PARTE INFERIOR: artículos, cita y recursos
+       ========================================================== */
+
+    .bottom {
+        display: grid;
+        grid-template-columns: 1fr 230px;
+        margin-top: 26px
+    }
+
+    .bottom>section {
+        padding-right: 22px;
+        border-right: 1px solid var(--line)
+    }
+
+    .bottom aside {
+        padding-left: 22px
+    }
+
+    .bottom h4 {
+        font: 600 17px var(--serif);
+        margin-bottom: 10px
+    }
+
+    .feat {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 14px
+    }
+
+    .post {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--panel)
+    }
+
+    .post img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        min-height: 150px
+    }
+
+    .post div {
+        padding: 16px
+    }
+
+    .post small {
+        color: var(--muted);
+        font-size: 10.5px;
+        letter-spacing: .04em
+    }
+
+    .post h5 {
+        font: 600 21px/1.15 var(--serif);
+        margin: 5px 0 7px
+    }
+
+    .post p {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-bottom: 12px
+    }
+
+    .btn.blue {
+        display: inline-block;
+        background: #1f4768;
+        border-color: #1f4768;
+        font-size: 12.5px;
+        padding: 7px 14px
+    }
+
+    .quote {
+        position: relative;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--panel);
+        padding: 16px;
+        font: italic 500 16px/1.35 var(--serif);
+        overflow: hidden;
+        min-height: 150px
+    }
+
+    .quote:before {
+        content: "“";
+        display: block;
+        font: 700 34px/.6 var(--serif);
+        color: var(--gold);
+        margin-bottom: 6px
+    }
+
+    .quote cite {
+        display: block;
+        margin-top: 8px;
+        font: 11.5px var(--sans);
+        color: var(--muted);
+        font-style: normal
+    }
+
+    .quote img {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 50%;
+        opacity: .9
+    }
+
+    .res {
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        padding: 0
+    }
+
+    .res li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        padding: 11px 12px;
+        font-size: 12.5px
+    }
+
+    .res a {
+        color: var(--gold);
+        font-size: 12px
+    }
+
+    /* ==========================================================
+       9. CONVERGENCIAS DESTACADAS (video)
+       ========================================================== */
+
+    .band {
+        margin-top: 34px
+    }
+
+    .band h4 {
+        font: 600 20px var(--serif);
+        margin-bottom: 12px
+    }
+
+    .vgrid {
+        display: grid;
+        grid-template-columns: 1.9fr 1fr;
+        gap: 20px
+    }
+
+    .vcard {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--panel)
+    }
+
+    .vframe {
+        position: relative;
+        aspect-ratio: 16/9;
+        background: #000
+    }
+
+    .vframe iframe,
+    .vplay {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0
+    }
+
+    .vplay {
+        padding: 0;
+        background: #000;
+        cursor: pointer
+    }
+
+    .vplay img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: .85;
+        display: block
+    }
+
+    .vplay .play {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 64px;
+        height: 64px;
+        border: 1.5px solid #fff;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(0, 0, 0, .45);
+        color: #fff;
+        font-size: 22px
+    }
+
+    .vtxt {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center
+    }
+
+    .vtxt small {
+        color: var(--muted);
+        font-size: 11px;
+        letter-spacing: .05em
+    }
+
+    .vtxt h5 {
+        font: 600 26px/1.15 var(--serif);
+        margin: 6px 0 10px
+    }
+
+    .vtxt p {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin-bottom: 16px
+    }
+
+    .vtxt .btn.blue {
+        align-self: flex-start
+    }
+
+    /* ==========================================================
+       10. TARJETAS LATERALES Y EN PAR (páginas internas)
+       ========================================================== */
+
+    .side-card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel);
+        padding: 24px
+    }
+
+    .side-card h5 {
+        font: 600 22px var(--serif);
+        margin-bottom: 10px
+    }
+
+    .side-card ul {
+        padding-left: 18px;
+        color: #cdc8be;
+        font-size: 13.5px;
+        display: grid;
+        gap: 10px
+    }
+
+    .side-card ul.res {
+        padding-left: 0;
+        gap: 8px
+    }
+
+    .side-card li::marker {
+        color: var(--gold)
+    }
+
+    .pair {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 20px
+    }
+
+    .pcard {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--panel)
+    }
+
+    .pcard img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: left;
+        min-height: 200px;
+        display: block
+    }
+
+    .pcard div {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center
+    }
+
+    .pcard h5 {
+        font: 600 24px/1.15 var(--serif);
+        margin-bottom: 10px
+    }
+
+    .pcard p {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin-bottom: 14px
+    }
+
+    .pcard .btn.blue {
+        align-self: flex-start
+    }
+
+    /* ==========================================================
+       11. AJUSTES FINALES (sobrescriben reglas anteriores)
+       ========================================================== */
+
+    .vcard {
+        grid-template-columns: 1.7fr 1fr
+    }
+
+    .vtxt {
+        padding: 32px
+    }
+
+    .vtxt h5 {
+        font-size: 30px
+    }
+
+    .vact {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        flex-wrap: wrap
+    }
+
+    .ytlink {
+        color: var(--gold);
+        font-size: 13px
+    }
+
+    .bottom {
+        margin-top: 30px;
+        grid-template-columns: 1fr 300px
+    }
+
+    .bottom .quote {
+        min-height: 210px;
+        padding: 28px 42% 28px 32px;
+        font-size: 21px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center
+    }
+
+    .bottom .quote img {
+        width: 38%;
+        max-width: 300px
+    }
+
+    .dots {
+        text-align: center;
+        margin: 12px 0;
+        color: #3a4150;
+        letter-spacing: 6px
+    }
+
+    .dots b {
+        color: var(--gold)
+    }
+
+    /* ==========================================================
+       12. PIE DE PÁGINA
+       ========================================================== */
+
+    footer {
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        padding: 14px 0
+    }
+
+    footer .wrap {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 22px;
+        color: var(--muted);
+        font: italic 16px var(--serif)
+    }
+
+    footer b {
+        font: italic 600 28px var(--serif);
+        color: var(--gold)
+    }
+
+    /* ==========================================================
+       13. RESPONSIVE: tablet y celular
+       ========================================================== */
+
+    @media(max-width:900px) {
+        .bottom .quote {
+            padding: 24px
+        }
+
+        .bottom .quote img {
+            position: static;
+            width: 60%;
+            margin-top: 14px
+        }
+
+        nav {
+            display: none
+        }
+
+        /* Celular/tablet: la imagen del hero deja de ser fondo y queda ARRIBA;
+           el cubo (.wrap) queda DEBAJO. Se usa .hero > .art para no afectar
+           las imágenes de las tarjetas clonadas dentro del cubo. */
+        .hero {
+            display: flex;
+            flex-direction: column
+        }
+
+        .hero > .art {
+            width: 100%;
+            max-width: none;
+            height: 230px;              /* altura de la imagen en celular */
+            object-fit: cover;
+            object-position: right center;
+            -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+            mask-image: linear-gradient(to bottom, #000 65%, transparent)
+        }
+
+        .hero .wrap {
+            margin-top: -30px           /* acerca el cubo a la imagen */
+        }
+
+        .hero .wrap,
+        .areas,
+        .bottom,
+        .feat,
+        .post,
+        .vgrid,
+        .vcard,
+        .pair,
+        .pcard {
+            grid-template-columns: 1fr
+        }
+
+        .q {
+            position: static;
+            transform: none;
+            width: auto;
+            margin: 20px 0
+        }
+
+        .bottom>section {
+            padding: 0;
+            border: 0
+        }
+
+        .bottom aside {
+            padding: 20px 0 0
+        }
+
+        footer .wrap {
+            flex-direction: column;
+            text-align: center
+        }
+    }
