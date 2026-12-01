@@ -699,7 +699,7 @@
         const DRUPAL_URL = "http://localhost/drupal";
         // Nombres de máquina de tu tipo de contenido y de sus campos en Drupal
         const TIPO = "nueva_entrada_del_blog";
-        const CAMPOS = { nivel: "field_etiqueta_nivel_", imagen: "field_imagen", archivos: "field_archivo" };
+        const CAMPOS = { nivel: "field_etiqueta_nivel_", imagen: "field_imagen", archivos: "field_archivo", presentacion: "field_presentacion", practicas: "field_practicas" };
         const POR_PAGINA = 4;
 
         /* ============ ENTRADAS LOCALES (se usan mientras DRUPAL_URL esté vacío) ============ */
@@ -722,6 +722,7 @@
             const origen = new URL(DRUPAL_URL).origin;
             const inc = {}; (j.included || []).forEach(x => inc[x.id] = x);
             const lista = x => Array.isArray(x) ? x : (x ? [x] : []);
+            const enlaces = v => lista(v).filter(x => x && x.uri).map(x => ({ url: x.uri, titulo: x.title || "" }));
             const abs = h => h.replace(/(src|href|poster)="\/(?!\/)/g, '$1="' + origen + "/");
             const pad = n => String(n).padStart(2, "0");
             return j.data.map(n => {
@@ -747,7 +748,8 @@
                     etiquetas: tags,
                     imagen: f && f.attributes.uri ? new URL(f.attributes.uri.url, DRUPAL_URL).href : "",
                     resumen: (a.body && a.body.summary) || strip(html).replace(/\s+/g, " ").trim().slice(0, 200) + "…",
-                    html, archivos
+                    html, archivos,
+                    presentacion: enlaces(a[CAMPOS.presentacion])[0] || null, practicas: enlaces(a[CAMPOS.practicas])
                 };
             });
         }
@@ -769,6 +771,20 @@
         }
 
         const tam = b => b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : b >= 1024 ? Math.round(b / 1024) + " KB" : "";
+        const slidesEmbed = u => {
+            let m = u.match(/\/presentation\/d\/e\/([\w-]+)/);
+            if (m) return "https://docs.google.com/presentation/d/e/" + m[1] + "/embed?start=false&loop=false&delayms=3000";
+            m = u.match(/\/presentation\/d\/([\w-]+)/);
+            return m ? "https://docs.google.com/presentation/d/" + m[1] + "/embed?start=false&loop=false&delayms=3000" : "";
+        };
+        const extraHtml = p => {
+            let h = "";
+            const src = p.presentacion ? slidesEmbed(p.presentacion.url) : "";
+            if (src) h += '<section class="files"><h3>Presentación</h3><figure class="prev"><iframe src="' + esc(src) + '" title="Presentación: ' + esc(p.titulo) + '" loading="lazy" allowfullscreen></iframe></figure></section>';
+            if (p.practicas && p.practicas.length) h += '<section class="files"><h3>Practica lo aprendido</h3><ul>' +
+                p.practicas.map(x => '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener"><span class="ext">' + (/forms\.gle|\/forms\//.test(x.url) ? "Forms" : "Enlace") + '</span><span class="nm">' + esc(x.titulo || "Abrir práctica") + '</span><span class="dl">Abrir</span></a></li>').join("") + "</ul></section>";
+            return h;
+        };
         const esLocal = u => { try { const h = new URL(u).hostname; return /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h) || /\.(local|test|localhost|ddev\.site)$/.test(h); } catch (e) { return true; } };
         const prevHtml = f => {
             const t = esc(f.nombre), alto = ["PDF", "DOC", "DOCX"].includes(f.ext) ? " prev-alto" : "";
@@ -783,7 +799,7 @@
         const filesHtml = p => {
             const a = p.archivos || [];
             if (!a.length) return "";
-            const pv = a.map(prevHtml).join("");
+            const pv = a.map(f => p.presentacion && ["PPTX", "PPT"].includes(f.ext) ? "" : prevHtml(f)).join("");
             return '<section class="files">' + (pv ? "<h3>Vista previa</h3>" + pv : "") + "<h3>Material para descargar</h3><ul>" +
                 a.map(f => '<li><a href="' + esc(f.url) + '" target="_blank" rel="noopener"><span class="ext">' + esc(f.ext) + '</span><span class="nm">' + esc(f.nombre) + "</span>" +
                     (f.tam ? '<span class="sz">' + tam(f.tam) + "</span>" : "") + '<span class="dl">Descargar</span></a></li>').join("") + "</ul></section>";
@@ -792,7 +808,7 @@
         function post(p) {
             document.title = p.titulo + " · Blog · Roy Rojas";
             $("#main").innerHTML = '<a class="back" href="#">← Volver al blog</a><article class="post">' + (p.imagen ? '<img src="' + esc(p.imagen) + '" alt="" style="max-width:100%;border-radius:10px;margin-bottom:18px">' : "") +
-                '<div class="meta">' + fmt(p.fecha) + "</div><h1>" + esc(p.titulo) + "</h1>" + tagsHtml(p) + '<div class="pbody">' + p.html + "</div>" + filesHtml(p) + "</article>";
+                '<div class="meta">' + fmt(p.fecha) + "</div><h1>" + esc(p.titulo) + "</h1>" + tagsHtml(p) + '<div class="pbody">' + p.html + "</div>" + extraHtml(p) + filesHtml(p) + "</article>";
         }
 
         function render() {
