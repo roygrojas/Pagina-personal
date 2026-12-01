@@ -3,14 +3,23 @@
        ========================================================== */
 
     :root {
-        --bg: #07090d;
-        --panel: #0d1118;
-        --line: #232a36;
+        --bg: #111926;
+        --panel: #1a2334;
+        --line: #2e3a4e;
         --text: #ece6da;
         --muted: #a8a59e;
         --gold: #e9a54b;
         --blue: #58a8da;
         --green: #3fbf98;
+
+        /* Colores de los botones de cada área (degradado: color 1 -> color 2) */
+        --prof-1: #3b5b7c;   /* Área profesional (azul) */
+        --prof-2: #28435e;
+        --cult-1: #8b4b4b;   /* Área cultural (rojo vino) */
+        --cult-2: #6b3030;
+        --conv-1: #8b7355;   /* Convergencias (dorado arena) */
+        --conv-2: #6b563f;
+
         --serif: "Cormorant Garamond", Georgia, serif;
         --sans: Lato, system-ui, sans-serif;
         color-scheme: dark;
@@ -62,7 +71,7 @@
         position: sticky;
         top: 0;
         z-index: 10;
-        background: linear-gradient(90deg, #040507 0%, #0c1017 35%, #1a222e 70%, #2b3647 100%);
+        background: linear-gradient(90deg, #0a0f17 0%, #141c29 35%, #243044 70%, #36465f 100%);
         border-bottom: 1px solid #2f3a4b;
         box-shadow: 0 6px 18px rgba(0, 0, 0, .55)
     }
@@ -139,7 +148,9 @@
         justify-self: end;
         width: 72%;
         max-width: 1250px;
-        height: auto;
+        height: 100%;               /* rellena toda la altura del hero: sin franja negra abajo */
+        object-fit: cover;
+        object-position: left center;
         display: block;
         -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%);
         mask-image: linear-gradient(90deg, transparent, #000 22%)
@@ -262,7 +273,7 @@
         backface-visibility: hidden;
         -webkit-backface-visibility: hidden;
         transition: transform 1.1s cubic-bezier(.65, .05, .25, 1);
-        background: linear-gradient(150deg, color-mix(in srgb, var(--c) 14%, rgba(7, 9, 13, .38)), rgba(7, 9, 13, .22) 75%);
+        background: linear-gradient(150deg, color-mix(in srgb, var(--c) 14%, rgba(17, 25, 38, .38)), rgba(17, 25, 38, .22) 75%);
         box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent), 0 0 28px color-mix(in srgb, var(--c) 14%, transparent), inset 0 0 40px color-mix(in srgb, var(--c) 6%, transparent)
     }
 
@@ -460,8 +471,8 @@
         grid-template-rows: auto 1fr;
         padding: 22px 24px;
         border-radius: 12px;
-        border: 1px solid color-mix(in srgb, var(--c) 45%, #1a2030);
-        background: #0b0f15;
+        border: 1px solid color-mix(in srgb, var(--c) 45%, #26324a);
+        background: #172131;
         min-height: 340px
     }
 
@@ -551,18 +562,18 @@
     }
 
     .a1 .btn-area {
-        --b1: #3b5b7c;
-        --b2: #28435e
+        --b1: var(--prof-1);
+        --b2: var(--prof-2)
     }
 
     .a2 .btn-area {
-        --b1: #8b4b4b;
-        --b2: #6b3030
+        --b1: var(--cult-1);
+        --b2: var(--cult-2)
     }
 
     .a3 .btn-area {
-        --b1: #8b7355;
-        --b2: #6b563f
+        --b1: var(--conv-1);
+        --b2: var(--conv-2)
     }
 
     .a1 {
@@ -652,6 +663,38 @@
         padding: 7px 14px
     }
 
+    /* Botones con los colores de cada área: <a class="btn cult" href="#">...</a> */
+    .btn.prof,
+    .btn.cult,
+    .btn.conv {
+        display: inline-block;
+        font-size: 12.5px;
+        padding: 7px 14px;
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, .4)
+    }
+
+    .btn.prof {
+        background: linear-gradient(135deg, var(--prof-1), var(--prof-2));
+        border-color: var(--prof-1)
+    }
+
+    .btn.cult {
+        background: linear-gradient(135deg, var(--cult-1), var(--cult-2));
+        border-color: var(--cult-1)
+    }
+
+    .btn.conv {
+        background: linear-gradient(135deg, var(--conv-1), var(--conv-2));
+        border-color: var(--conv-1)
+    }
+
+    .btn.prof:hover,
+    .btn.cult:hover,
+    .btn.conv:hover {
+        filter: brightness(1.15)
+    }
+
     .quote {
         position: relative;
         border: 1px solid var(--line);
@@ -715,7 +758,17 @@
        ========================================================== */
 
     .band {
+        margin-top: 42px            /* + ~22px de los puntitos = ~64px entre secciones */
+    }
+
+    /* Primera sección tras el hero: 30px del hero + línea + 34px = ~65px */
+    .hero + .band {
         margin-top: 34px
+    }
+
+    /* Título "Explora las tres áreas" tras la última sección: mismo espacio (~64px) */
+    .band + main > h2:first-child {
+        margin-top: 64px
     }
 
     .band h4 {
@@ -742,6 +795,18 @@
         position: relative;
         aspect-ratio: 16/9;
         background: #000
+    }
+
+    /* Tarjeta invertida (texto izquierda, imagen derecha) */
+    .vcard.rev {
+        grid-template-columns: 1fr 1.5fr
+    }
+
+    .vframe > img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block
     }
 
     .vframe iframe,
@@ -807,7 +872,10 @@
         margin-bottom: 16px
     }
 
-    .vtxt .btn.blue {
+    .vtxt .btn.blue,
+    .vtxt .btn.prof,
+    .vtxt .btn.cult,
+    .vtxt .btn.conv {
         align-self: flex-start
     }
 
@@ -939,7 +1007,7 @@
 
     .dots {
         text-align: center;
-        margin: 12px 0;
+        margin: 12px 0 0;
         color: #3a4150;
         letter-spacing: 6px
     }
@@ -1035,6 +1103,15 @@
         .bottom>section {
             padding: 0;
             border: 0
+        }
+
+        /* En celular la imagen de la tarjeta invertida va arriba del texto */
+        .vcard.rev {
+            grid-template-columns: 1fr
+        }
+
+        .vcard.rev .vframe {
+            order: -1
         }
 
         .bottom aside {

@@ -5,9 +5,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Blog · Roy Rojas</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lato:wght@400;700&display=swap"
+        rel="stylesheet">
     <style>
-
         :root {
             --bg: #112a44;
             --panel: #12293f;
@@ -146,52 +147,421 @@
             color: var(--gold)
         }
 
-            footer .wrap {
-                flex-direction: column;
-                text-align: center
+        footer .wrap {
+            flex-direction: column;
+            text-align: center
+        }
+
+        /* ===== BLOG ===== */
+        .bhero {
+            position: relative;
+            overflow: hidden;
+            background: #07090d;
+            padding: 60px 0 50px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .bhero .art {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 68%;
+            object-fit: cover;
+            object-position: right center;
+            pointer-events: none;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%);
+            mask-image: linear-gradient(90deg, transparent, #000 32%)
+        }
+
+        .bhero .wrap {
+            position: relative
+        }
+
+        .hchips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 22px
+        }
+
+        .hchips a {
+            border: 1px solid #3a5a78;
+            background: rgba(12, 31, 51, .6);
+            border-radius: 99px;
+            padding: 6px 15px;
+            font-size: 12px;
+            letter-spacing: .04em
+        }
+
+        .hchips a:hover {
+            border-color: var(--gold);
+            color: var(--gold)
+        }
+
+        .bhero .eb {
+            font-size: 11.5px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 10px
+        }
+
+        .bhero h1 {
+            font: 500 40px/1.1 var(--serif);
+            color: #f0dcb6;
+            max-width: 900px
+        }
+
+        .bhero p {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 15px;
+            max-width: 760px
+        }
+
+        .blog {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 34px;
+            padding: 34px 20px 60px
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 22px
+        }
+
+        .card img {
+            display: block;
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover
+        }
+
+        .cb {
+            padding: 22px 26px
+        }
+
+        .meta {
+            font-size: 11.5px;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--gold)
+        }
+
+        .card h2,
+        .post h1 {
+            font: 600 32px/1.1 var(--serif);
+            margin: 8px 0 10px;
+            color: #f0dcb6
+        }
+
+        .card h2 a:hover {
+            color: var(--gold)
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14.5px
+        }
+
+        .more,
+        .back {
+            display: inline-block;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 13px
+        }
+
+        .more {
+            margin-top: 14px
+        }
+
+        .back {
+            margin-bottom: 16px
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 12px
+        }
+
+        .tags a {
+            border: 1px solid var(--line);
+            border-radius: 99px;
+            padding: 3px 11px;
+            font-size: 11.5px;
+            color: var(--muted)
+        }
+
+        .tags a:hover {
+            border-color: var(--gold);
+            color: var(--text)
+        }
+
+        .post {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 30px 34px
+        }
+
+        .post h1 {
+            font-size: 44px
+        }
+
+        .pbody {
+            margin-top: 20px;
+            font-size: 16px;
+            line-height: 1.75;
+            color: #d9d3c7
+        }
+
+        .pbody p {
+            margin: 0 0 1em
+        }
+
+        .pbody h2,
+        .pbody h3 {
+            font-family: var(--serif);
+            color: #f0dcb6;
+            margin: 1.2em 0 .4em
+        }
+
+        .pbody img {
+            max-width: 100%;
+            border-radius: 10px
+        }
+
+        .pbody a {
+            color: var(--blue);
+            text-decoration: underline
+        }
+
+        .pbody img {
+            height: auto
+        }
+
+        .pbody iframe {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 16/9;
+            border: 0;
+            border-radius: 10px;
+            margin: 22px 0;
+            background: #0c1d30
+        }
+
+        .pbody iframe[src*="drive.google.com/file"] {
+            aspect-ratio: 3/4;
+            min-height: 480px
+        }
+
+        .pbody video {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            border-radius: 10px;
+            margin: 22px 0
+        }
+
+        .pbody ul,
+        .pbody ol {
+            margin: 0 0 1em 1.4em
+        }
+
+        .pbody blockquote {
+            border-left: 3px solid var(--gold);
+            margin: 1.2em 0;
+            padding: 2px 0 2px 18px;
+            font-family: var(--serif);
+            font-size: 1.2em;
+            color: #f0dcb6
+        }
+
+        .pbody table {
+            display: block;
+            max-width: 100%;
+            overflow-x: auto;
+            border-collapse: collapse;
+            margin-bottom: 1em
+        }
+
+        .pbody th,
+        .pbody td {
+            border: 1px solid var(--line);
+            padding: 6px 10px
+        }
+
+        .files {
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line)
+        }
+
+        .files h3 {
+            font-family: var(--serif);
+            font-size: 26px;
+            color: #f0dcb6;
+            margin-bottom: 12px
+        }
+
+        .files ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            gap: 10px
+        }
+
+        .files a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            color: var(--text);
+            text-decoration: none;
+            background: rgba(255, 255, 255, .03)
+        }
+
+        .files a:hover {
+            border-color: var(--gold)
+        }
+
+        .files a:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px
+        }
+
+        .files .ext {
+            flex: none;
+            min-width: 48px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 12px;
+            color: #0c1d30;
+            background: var(--gold);
+            border-radius: 6px;
+            padding: 4px 6px
+        }
+
+        .files .nm {
+            flex: 1;
+            min-width: 0;
+            overflow-wrap: anywhere
+        }
+
+        .files .sz {
+            color: var(--muted);
+            font-size: 12px;
+            white-space: nowrap
+        }
+
+        .files .dl {
+            color: var(--blue);
+            font-size: 13px;
+            white-space: nowrap
+        }
+
+        .pager {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+        .head {
+            font: 500 26px/1.1 var(--serif);
+            color: #f0dcb6;
+            margin-bottom: 18px
+        }
+
+        .side .w {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 18px
+        }
+
+        .side h3 {
+            font: 600 22px/1 var(--serif);
+            color: #f0dcb6;
+            margin-bottom: 10px
+        }
+
+        .side input {
+            width: 100%;
+            background: #0c1f33;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 9px 12px;
+            color: var(--text);
+            font: inherit
+        }
+
+        .side ul {
+            list-style: none;
+            padding: 0
+        }
+
+        .side li {
+            padding: 5px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .side li:last-child {
+            border: 0
+        }
+
+        .side li span {
+            color: var(--muted)
+        }
+
+        .side a:hover {
+            color: var(--gold)
+        }
+
+        .note {
+            background: #1a1408;
+            border: 1px solid #4a3a18;
+            color: #e9c887;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 18px;
+            font-size: 13px
+        }
+
+        @media(max-width:860px) {
+            .blog {
+                grid-template-columns: 1fr
             }
-/* ===== BLOG ===== */
-.bhero{position:relative;overflow:hidden;background:#07090d;padding:60px 0 50px;border-bottom:1px solid var(--line)}
-.bhero .art{position:absolute;right:0;top:0;height:100%;width:68%;object-fit:cover;object-position:right center;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 32%);mask-image:linear-gradient(90deg,transparent,#000 32%)}
-.bhero .wrap{position:relative}
-.hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.hchips a{border:1px solid #3a5a78;background:rgba(12,31,51,.6);border-radius:99px;padding:6px 15px;font-size:12px;letter-spacing:.04em}
-.hchips a:hover{border-color:var(--gold);color:var(--gold)}
-.bhero .eb{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.bhero h1{font:500 40px/1.1 var(--serif);color:#f0dcb6;max-width:900px}
-.bhero p{margin-top:14px;color:var(--muted);font-size:15px;max-width:760px}
-.blog{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px;padding:34px 20px 60px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:22px}
-.card img{display:block;width:100%;max-height:280px;object-fit:cover}
-.cb{padding:22px 26px}
-.meta{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
-.card h2,.post h1{font:600 32px/1.1 var(--serif);margin:8px 0 10px;color:#f0dcb6}
-.card h2 a:hover{color:var(--gold)}
-.card p{color:var(--muted);font-size:14.5px}
-.more,.back{display:inline-block;color:var(--gold);font-weight:700;font-size:13px}
-.more{margin-top:14px}.back{margin-bottom:16px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tags a{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:11.5px;color:var(--muted)}
-.tags a:hover{border-color:var(--gold);color:var(--text)}
-.post{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px 34px}
-.post h1{font-size:44px}
-.pbody{margin-top:20px;font-size:16px;line-height:1.75;color:#d9d3c7}
-.pbody p{margin:0 0 1em}
-.pbody h2,.pbody h3{font-family:var(--serif);color:#f0dcb6;margin:1.2em 0 .4em}
-.pbody img{max-width:100%;border-radius:10px}
-.pbody a{color:var(--blue);text-decoration:underline}
-.pager{display:flex;justify-content:space-between;gap:12px}
-.head{font:500 26px/1.1 var(--serif);color:#f0dcb6;margin-bottom:18px}
-.side .w{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px}
-.side h3{font:600 22px/1 var(--serif);color:#f0dcb6;margin-bottom:10px}
-.side input{width:100%;background:#0c1f33;border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:var(--text);font:inherit}
-.side ul{list-style:none;padding:0}
-.side li{padding:5px 0;border-bottom:1px solid var(--line)}
-.side li:last-child{border:0}
-.side li span{color:var(--muted)}
-.side a:hover{color:var(--gold)}
-.note{background:#1a1408;border:1px solid #4a3a18;color:#e9c887;border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:13px}
-@media(max-width:860px){.blog{grid-template-columns:1fr}.bhero h1{font-size:30px}.bhero .art{width:100%;opacity:.4}.post{padding:22px 20px}.post h1{font-size:34px}}
+
+            .bhero h1 {
+                font-size: 30px
+            }
+
+            .bhero .art {
+                width: 100%;
+                opacity: .4
+            }
+
+            .post {
+                padding: 22px 20px
+            }
+
+            .post h1 {
+                font-size: 34px
+            }
+        }
     </style>
 </head>
 
@@ -213,109 +583,151 @@
     </header>
 
     <main>
-        <section class="bhero"><img class="art" src="media/img/hero-blog.svg" alt="" aria-hidden="true"><div class="wrap"><div class="eb">Blog</div><h1>Portal de apoyo educativo en español para proyectos de educación para adultos (MEP)</h1><p>Esta página nace como una herramienta de apoyo a los estudiantes de español de proyectos de educación para adultos del Ministerio de Educación Pública en Costa Rica</p><div class="hchips" id="hchips"></div></div></section>
-        <div class="wrap blog"><div id="main"></div><aside class="side" id="side"></aside></div>
+        <section class="bhero"><img class="art" src="media/img/hero-blog.svg" alt="" aria-hidden="true">
+            <div class="wrap">
+                <div class="eb">Blog</div>
+                <h1>Portal de apoyo educativo en español para proyectos de educación para adultos (MEP)</h1>
+                <p>Esta página nace como una herramienta de apoyo a los estudiantes de español de proyectos de educación
+                    para adultos del Ministerio de Educación Pública en Costa Rica</p>
+                <div class="hchips" id="hchips"></div>
+            </div>
+        </section>
+        <div class="wrap blog">
+            <div id="main"></div>
+            <aside class="side" id="side"></aside>
+        </div>
     </main>
     <footer>
         <div class="wrap"><span>Comprender el arte es comprender la mente; comprender la mente es comprender la
                 humanidad.</span><b>Roy Rojas</b></div>
     </footer>
     <script>
-/* ================= CONFIGURACIÓN ================= */
-// Cuando tengas Drupal listo, pon aquí su dirección (sin / al final). Ej.: "https://blog.tudominio.com"
-// Mientras esté vacío, el blog muestra las entradas de ENTRADAS_LOCALES (más abajo).
-const DRUPAL_URL = "";
-const POR_PAGINA = 4;
+        /* ================= CONFIGURACIÓN ================= */
+        // Cuando tengas Drupal listo, pon aquí su dirección (sin / al final). Ej.: "https://blog.tudominio.com"
+        // Mientras esté vacío, el blog muestra las entradas de ENTRADAS_LOCALES (más abajo).
+        const DRUPAL_URL = "http://localhost/drupal";
+        // Nombres de máquina de tu tipo de contenido y de sus campos en Drupal
+        const TIPO = "nueva_entrada_del_blog";
+        const CAMPOS = { nivel: "field_etiqueta_nivel_", imagen: "field_imagen", archivos: "field_archivo" };
+        const POR_PAGINA = 4;
 
-/* ============ ENTRADAS LOCALES (se usan mientras DRUPAL_URL esté vacío) ============ */
-const ETIQUETAS_BASE = ["Bachillerato", "Terraba", "Luarrás", "Zapandí"];
-const ENTRADAS_LOCALES = [
-  {slug:"elementos-evaluados-prueba-redaccion-ortografia", titulo:"ELEMENTOS QUE SON EVALUADOS EN LA PRUEBA DE REDACCIÓN Y ORTOGRAFÍA", fecha:"2020-04-24", etiquetas:["Bachillerato","Zapandí"], imagen:"",
-   resumen:"Elementos que serán evaluados en la prueba de redacción y ortografía, tanto en Zapandí como en Bachillerato.",
-   html:"<h3>TEMAS:</h3><p><strong>ELEMENTOS QUE SERÁN EVALUADOS EN LA PRUEBA DE REDACCIÓN Y ORTOGRAFÍA TANTO EN ZAPANDÍ COMO EN BACHILLERATO</strong></p><p><strong>PARA VISUALIZAR LA PRESENTACIÓN DE LA CLASE</strong></p>"}
-];
+        /* ============ ENTRADAS LOCALES (se usan mientras DRUPAL_URL esté vacío) ============ */
+        const ETIQUETAS_BASE = ["Bachillerato", "Terraba", "Ujarrás", "Zapandí"];
+        const ENTRADAS_LOCALES = [
+            {
+                slug: "elementos-evaluados-prueba-redaccion-ortografia", titulo: "ELEMENTOS QUE SON EVALUADOS EN LA PRUEBA DE REDACCIÓN Y ORTOGRAFÍA", fecha: "2020-04-24", etiquetas: ["Bachillerato", "Zapandí"], imagen: "",
+                resumen: "Elementos que serán evaluados en la prueba de redacción y ortografía, tanto en Zapandí como en Bachillerato.",
+                html: "<h3>TEMAS:</h3><p><strong>ELEMENTOS QUE SERÁN EVALUADOS EN LA PRUEBA DE REDACCIÓN Y ORTOGRAFÍA TANTO EN ZAPANDÍ COMO EN BACHILLERATO</strong></p><p><strong>PARA VISUALIZAR LA PRESENTACIÓN DE LA CLASE</strong></p>"
+            }
+        ];
 
-/* ============ LECTURA DESDE DRUPAL (JSON:API) ============ */
-async function desdeDrupal() {
-  const u = DRUPAL_URL + "/jsonapi/node/article?sort=-created&include=field_image,field_tags&page[limit]=50";
-  const j = await (await fetch(u)).json();
-  const inc = {}; (j.included || []).forEach(x => inc[x.id] = x);
-  return j.data.map(n => {
-    const a = n.attributes, r = n.relationships || {};
-    const tags = ((r.field_tags && r.field_tags.data) || []).map(t => inc[t.id] && inc[t.id].attributes.name).filter(Boolean);
-    const f = r.field_image && r.field_image.data && inc[r.field_image.data.id];
-    const html = (a.body && a.body.processed) || "";
-    return {
-      slug: ((a.path && a.path.alias) || n.id).replace(/^\//, "").replace(/\W+/g, "-"),
-      titulo: a.title, fecha: a.created.slice(0, 10), etiquetas: tags,
-      imagen: f && f.attributes.uri ? DRUPAL_URL + f.attributes.uri.url : "",
-      resumen: (a.body && a.body.summary) || strip(html).slice(0, 200) + "…", html
-    };
-  });
-}
+        /* ============ LECTURA DESDE DRUPAL (JSON:API) ============ */
+        async function desdeDrupal() {
+            const u = DRUPAL_URL + "/jsonapi/node/" + TIPO + "?filter[status]=1&sort=-created&include=" +
+                [CAMPOS.imagen, CAMPOS.nivel, CAMPOS.archivos].join(",") + "&page[limit]=50";
+            const res = await fetch(u, { headers: { Accept: "application/vnd.api+json" } });
+            if (!res.ok) throw new Error("Drupal respondió " + res.status);
+            const j = await res.json();
+            const origen = new URL(DRUPAL_URL).origin;
+            const inc = {}; (j.included || []).forEach(x => inc[x.id] = x);
+            const lista = x => Array.isArray(x) ? x : (x ? [x] : []);
+            const abs = h => h.replace(/(src|href|poster)="\/(?!\/)/g, '$1="' + origen + "/");
+            const pad = n => String(n).padStart(2, "0");
+            return j.data.map(n => {
+                const a = n.attributes, r = n.relationships || {};
+                const rel = c => lista(r[c] && r[c].data);
+                const tags = rel(CAMPOS.nivel).map(t => inc[t.id] && inc[t.id].attributes.name).filter(Boolean);
+                const f = rel(CAMPOS.imagen).map(x => inc[x.id])[0];
+                const archivos = rel(CAMPOS.archivos).map(x => {
+                    const fa = inc[x.id];
+                    if (!fa || !fa.attributes.uri) return null;
+                    const nom = fa.attributes.filename || "archivo";
+                    return {
+                        nombre: (x.meta && x.meta.description) || nom,
+                        url: new URL(fa.attributes.uri.url, DRUPAL_URL).href,
+                        ext: nom.split(".").pop().toUpperCase(), tam: fa.attributes.filesize || 0
+                    };
+                }).filter(Boolean);
+                const html = abs((a.body && a.body.processed) || "");
+                const d = new Date(a.created);
+                return {
+                    slug: ((a.path && a.path.alias) || n.id).replace(/^\//, "").replace(/\W+/g, "-"),
+                    titulo: a.title, fecha: d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()),
+                    etiquetas: tags,
+                    imagen: f && f.attributes.uri ? new URL(f.attributes.uri.url, DRUPAL_URL).href : "",
+                    resumen: (a.body && a.body.summary) || strip(html).replace(/\s+/g, " ").trim().slice(0, 200) + "…",
+                    html, archivos
+                };
+            });
+        }
 
-/* ================= BLOG ================= */
-let POSTS = [], AVISO = "";
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const strip = h => h.replace(/<[^>]+>/g, "");
-const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("es-CR", {day:"numeric", month:"long", year:"numeric"});
-const mes = k => new Date(k + "-15T12:00:00").toLocaleDateString("es-CR", {month:"long", year:"numeric"});
+        /* ================= BLOG ================= */
+        let POSTS = [], AVISO = "";
+        const $ = s => document.querySelector(s);
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        const strip = h => h.replace(/<[^>]+>/g, "");
+        const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("es-CR", { day: "numeric", month: "long", year: "numeric" });
+        const mes = k => new Date(k + "-15T12:00:00").toLocaleDateString("es-CR", { month: "long", year: "numeric" });
 
-const tagsHtml = p => p.etiquetas.length ? '<div class="tags">' + p.etiquetas.map(t => '<a href="#t/' + encodeURIComponent(t) + '">' + esc(t) + '</a>').join("") + "</div>" : "";
+        const tagsHtml = p => p.etiquetas.length ? '<div class="tags">' + p.etiquetas.map(t => '<a href="#t/' + encodeURIComponent(t) + '">' + esc(t) + '</a>').join("") + "</div>" : "";
 
-function card(p) {
-  return '<article class="card">' + (p.imagen ? '<img src="' + esc(p.imagen) + '" alt="">' : "") +
-    '<div class="cb"><div class="meta">' + fmt(p.fecha) + '</div><h2><a href="#p/' + esc(p.slug) + '">' + esc(p.titulo) + "</a></h2><p>" + esc(p.resumen) + "</p>" +
-    tagsHtml(p) + '<a class="more" href="#p/' + esc(p.slug) + '">Leer más →</a></div></article>';
-}
+        function card(p) {
+            return '<article class="card">' + (p.imagen ? '<img src="' + esc(p.imagen) + '" alt="">' : "") +
+                '<div class="cb"><div class="meta">' + fmt(p.fecha) + '</div><h2><a href="#p/' + esc(p.slug) + '">' + esc(p.titulo) + "</a></h2><p>" + esc(p.resumen) + "</p>" +
+                tagsHtml(p) + '<a class="more" href="#p/' + esc(p.slug) + '">Leer más →</a></div></article>';
+        }
 
-function post(p) {
-  document.title = p.titulo + " · Blog · Roy Rojas";
-  $("#main").innerHTML = '<a class="back" href="#">← Volver al blog</a><article class="post">' + (p.imagen ? '<img src="' + esc(p.imagen) + '" alt="" style="max-width:100%;border-radius:10px;margin-bottom:18px">' : "") +
-    '<div class="meta">' + fmt(p.fecha) + "</div><h1>" + esc(p.titulo) + "</h1>" + tagsHtml(p) + '<div class="pbody">' + p.html + "</div></article>";
-}
+        const tam = b => b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : b >= 1024 ? Math.round(b / 1024) + " KB" : "";
+        const filesHtml = p => (p.archivos && p.archivos.length) ? '<section class="files"><h3>Material para descargar</h3><ul>' +
+            p.archivos.map(f => '<li><a href="' + esc(f.url) + '" target="_blank" rel="noopener"><span class="ext">' + esc(f.ext) + '</span><span class="nm">' + esc(f.nombre) + "</span>" +
+                (f.tam ? '<span class="sz">' + tam(f.tam) + "</span>" : "") + '<span class="dl">Descargar</span></a></li>').join("") + "</ul></section>" : "";
 
-function render() {
-  const [r, a] = location.hash.slice(1).split("/").map(decodeURIComponent);
-  let lista = POSTS, tit = "", pag = 1;
-  document.title = "Blog · Roy Rojas";
-  window.scrollTo(0, 0);
-  if (r === "p") { const p = POSTS.find(x => x.slug === a); if (p) return post(p); tit = "Entrada no encontrada"; lista = []; }
-  else if (r === "t") { lista = POSTS.filter(p => p.etiquetas.includes(a)); tit = "Etiqueta: " + a; }
-  else if (r === "a") { lista = POSTS.filter(p => p.fecha.startsWith(a)); tit = "Archivo: " + mes(a); }
-  else if (r === "q") { const q = (a || "").toLowerCase(); lista = POSTS.filter(p => (p.titulo + " " + strip(p.html) + " " + p.etiquetas.join(" ")).toLowerCase().includes(q)); tit = "Búsqueda: “" + a + "”"; }
-  else if (r === "n") pag = Math.max(1, +a || 1);
-  const total = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
-  const ver = tit ? lista : lista.slice((pag - 1) * POR_PAGINA, pag * POR_PAGINA);
-  let h = (AVISO ? '<div class="note">' + AVISO + "</div>" : "") + (tit ? '<a class="back" href="#">← Todas las entradas</a><div class="head">' + esc(tit) + "</div>" : "");
-  h += ver.length ? ver.map(card).join("") : '<p style="color:var(--muted)">No hay entradas para mostrar.</p>';
-  if (!tit && total > 1) h += '<div class="pager"><span>' + (pag < total ? '<a class="more" href="#n/' + (pag + 1) + '">← Entradas más antiguas</a>' : "") + "</span><span>" + (pag > 1 ? '<a class="more" href="' + (pag === 2 ? "#" : "#n/" + (pag - 1)) + '">Entradas más recientes →</a>' : "") + "</span></div>";
-  $("#main").innerHTML = h;
-}
+        function post(p) {
+            document.title = p.titulo + " · Blog · Roy Rojas";
+            $("#main").innerHTML = '<a class="back" href="#">← Volver al blog</a><article class="post">' + (p.imagen ? '<img src="' + esc(p.imagen) + '" alt="" style="max-width:100%;border-radius:10px;margin-bottom:18px">' : "") +
+                '<div class="meta">' + fmt(p.fecha) + "</div><h1>" + esc(p.titulo) + "</h1>" + tagsHtml(p) + '<div class="pbody">' + p.html + "</div>" + filesHtml(p) + "</article>";
+        }
 
-function lateral() {
-  const tc = {}, ac = {};
-  ETIQUETAS_BASE.forEach(t => tc[t] = 0);
-  POSTS.forEach(p => { p.etiquetas.forEach(t => tc[t] = (tc[t] || 0) + 1); const k = p.fecha.slice(0, 7); ac[k] = (ac[k] || 0) + 1; });
-  $("#hchips").innerHTML = Object.keys(tc).map(t => '<a href="#t/' + encodeURIComponent(t) + '">' + esc(t) + "</a>").join("");
-  $("#side").innerHTML =
-    '<div class="w"><h3>Etiquetas</h3><ul>' + Object.keys(tc).map(t => '<li><a href="#t/' + encodeURIComponent(t) + '">' + esc(t) + "</a>" + (tc[t] ? " <span>(" + tc[t] + ")</span>" : "") + "</li>").join("") + "</ul></div>" +
-    '<div class="w"><h3>Buscar este blog</h3><input id="q" type="search" placeholder="Buscar" aria-label="Buscar en el blog"></div>' +
-    '<div class="w"><h3>Datos personales</h3><p><strong>Roy Rojas</strong></p><p style="margin-top:8px"><a class="more" style="margin:0" href="Área_profesional.html#perfil">Ver todo mi perfil</a></p></div>' +
-    '<div class="w"><h3>Archivo</h3><ul>' + Object.keys(ac).sort().reverse().map(k => '<li><a href="#a/' + k + '">' + mes(k) + "</a> <span>(" + ac[k] + ")</span></li>").join("") + "</ul></div>" +
-    '<div class="w"><h3>Entradas recientes</h3><ul>' + POSTS.slice(0, 4).map(p => '<li><a href="#p/' + esc(p.slug) + '">' + esc(p.titulo) + "</a></li>").join("") + "</ul></div>";
-  $("#q").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.value.trim()) location.hash = "#q/" + encodeURIComponent(e.target.value.trim()); });
-}
+        function render() {
+            const [r, a] = location.hash.slice(1).split("/").map(decodeURIComponent);
+            let lista = POSTS, tit = "", pag = 1;
+            document.title = "Blog · Roy Rojas";
+            window.scrollTo(0, 0);
+            if (r === "p") { const p = POSTS.find(x => x.slug === a); if (p) return post(p); tit = "Entrada no encontrada"; lista = []; }
+            else if (r === "t") { lista = POSTS.filter(p => p.etiquetas.includes(a)); tit = "Etiqueta: " + a; }
+            else if (r === "a") { lista = POSTS.filter(p => p.fecha.startsWith(a)); tit = "Archivo: " + mes(a); }
+            else if (r === "q") { const q = (a || "").toLowerCase(); lista = POSTS.filter(p => (p.titulo + " " + strip(p.html) + " " + p.etiquetas.join(" ")).toLowerCase().includes(q)); tit = "Búsqueda: “" + a + "”"; }
+            else if (r === "n") pag = Math.max(1, +a || 1);
+            const total = Math.max(1, Math.ceil(lista.length / POR_PAGINA));
+            const ver = tit ? lista : lista.slice((pag - 1) * POR_PAGINA, pag * POR_PAGINA);
+            let h = (AVISO ? '<div class="note">' + AVISO + "</div>" : "") + (tit ? '<a class="back" href="#">← Todas las entradas</a><div class="head">' + esc(tit) + "</div>" : "");
+            h += ver.length ? ver.map(card).join("") : '<p style="color:var(--muted)">No hay entradas para mostrar.</p>';
+            if (!tit && total > 1) h += '<div class="pager"><span>' + (pag < total ? '<a class="more" href="#n/' + (pag + 1) + '">← Entradas más antiguas</a>' : "") + "</span><span>" + (pag > 1 ? '<a class="more" href="' + (pag === 2 ? "#" : "#n/" + (pag - 1)) + '">Entradas más recientes →</a>' : "") + "</span></div>";
+            $("#main").innerHTML = h;
+        }
 
-(async () => {
-  try { POSTS = DRUPAL_URL ? await desdeDrupal() : ENTRADAS_LOCALES; }
-  catch (e) { POSTS = ENTRADAS_LOCALES; AVISO = "No se pudo conectar con Drupal; se muestran las entradas guardadas en esta página."; }
-  POSTS.sort((a, b) => b.fecha.localeCompare(a.fecha));
-  lateral(); render();
-  addEventListener("hashchange", render);
-})();
-</script>
+        function lateral() {
+            const tc = {}, ac = {};
+            ETIQUETAS_BASE.forEach(t => tc[t] = 0);
+            POSTS.forEach(p => { p.etiquetas.forEach(t => tc[t] = (tc[t] || 0) + 1); const k = p.fecha.slice(0, 7); ac[k] = (ac[k] || 0) + 1; });
+            $("#hchips").innerHTML = Object.keys(tc).map(t => '<a href="#t/' + encodeURIComponent(t) + '">' + esc(t) + "</a>").join("");
+            $("#side").innerHTML =
+                '<div class="w"><h3>Etiquetas</h3><ul>' + Object.keys(tc).map(t => '<li><a href="#t/' + encodeURIComponent(t) + '">' + esc(t) + "</a>" + (tc[t] ? " <span>(" + tc[t] + ")</span>" : "") + "</li>").join("") + "</ul></div>" +
+                '<div class="w"><h3>Buscar este blog</h3><input id="q" type="search" placeholder="Buscar" aria-label="Buscar en el blog"></div>' +
+                '<div class="w"><h3>Datos personales</h3><p><strong>Roy Rojas</strong></p><p style="margin-top:8px"><a class="more" style="margin:0" href="Área_profesional.html#perfil">Ver todo mi perfil</a></p></div>' +
+                '<div class="w"><h3>Archivo</h3><ul>' + Object.keys(ac).sort().reverse().map(k => '<li><a href="#a/' + k + '">' + mes(k) + "</a> <span>(" + ac[k] + ")</span></li>").join("") + "</ul></div>" +
+                '<div class="w"><h3>Entradas recientes</h3><ul>' + POSTS.slice(0, 4).map(p => '<li><a href="#p/' + esc(p.slug) + '">' + esc(p.titulo) + "</a></li>").join("") + "</ul></div>";
+            $("#q").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.value.trim()) location.hash = "#q/" + encodeURIComponent(e.target.value.trim()); });
+        }
+
+        (async () => {
+            try { POSTS = DRUPAL_URL ? await desdeDrupal() : ENTRADAS_LOCALES; }
+            catch (e) { console.error("Drupal:", e); POSTS = ENTRADAS_LOCALES; AVISO = "No se pudo conectar con Drupal; se muestran las entradas guardadas en esta página."; }
+            POSTS.sort((a, b) => b.fecha.localeCompare(a.fecha));
+            lateral(); render();
+            addEventListener("hashchange", render);
+        })();
+    </script>
 </body>
 
 </html>
