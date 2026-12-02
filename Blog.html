@@ -653,6 +653,69 @@
             font-size: 14px;
             margin: 0 0 8px
         }
+
+        /* Letras más grandes: etiquetas, "Leer más" y barra lateral */
+        .tags a {
+            font-size: 13.5px;
+            padding: 5px 13px
+        }
+
+        .more,
+        .back {
+            font-size: 15px
+        }
+
+        .hchips a {
+            font-size: 14px
+        }
+
+        .side li {
+            font-size: 16px
+        }
+
+        .side h3 {
+            font-size: 24px
+        }
+
+        @media (max-width: 860px) {
+            .tags {
+                gap: 8px
+            }
+
+            .tags a {
+                font-size: 15px;
+                padding: 8px 16px
+            }
+
+            .more,
+            .back {
+                font-size: 17px;
+                padding: 8px 0
+            }
+
+            .hchips {
+                gap: 10px
+            }
+
+            .hchips a {
+                font-size: 15.5px;
+                padding: 9px 18px
+            }
+
+            .side li {
+                font-size: 18px;
+                padding: 10px 0
+            }
+
+            .side h3 {
+                font-size: 26px
+            }
+
+            .side input {
+                font-size: 16px;
+                padding: 12px 14px
+            }
+        }
     </style>
 </head>
 
@@ -694,16 +757,14 @@
     </footer>
     <script>
         /* ================= CONFIGURACIÓN ================= */
-        // Cuando tengas Drupal listo, pon aquí su dirección (sin / al final). Ej.: "https://blog.tudominio.com"
-        // Mientras esté vacío, el blog muestra las entradas de ENTRADAS_LOCALES (más abajo).
         const DRUPAL_URL = "http://localhost/drupal";
-        // Nombres de máquina de tu tipo de contenido y de sus campos en Drupal
+        // Nombres de máquina  de contenido y de sus campos en Drupal
         const TIPO = "nueva_entrada_del_blog";
         const CAMPOS = { nivel: "field_etiqueta_nivel_", imagen: "field_imagen", archivos: "field_archivo", presentacion: "field_presentacion", practicas: "field_practicas" };
         const POR_PAGINA = 4;
 
         /* ============ ENTRADAS LOCALES (se usan mientras DRUPAL_URL esté vacío) ============ */
-        const ETIQUETAS_BASE = ["Bachillerato", "Terraba", "Ujarrás", "Zapandí"];
+        const ETIQUETAS_BASE = ["Bachillerato", "Térraba", "Ujarrás", "Zapandí"];
         const ENTRADAS_LOCALES = [
             {
                 slug: "elementos-evaluados-prueba-redaccion-ortografia", titulo: "ELEMENTOS QUE SON EVALUADOS EN LA PRUEBA DE REDACCIÓN Y ORTOGRAFÍA", fecha: "2020-04-24", etiquetas: ["Bachillerato", "Zapandí"], imagen: "",

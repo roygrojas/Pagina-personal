@@ -133,6 +133,39 @@
         border-color: var(--gold)
     }
 
+    /* Botón del menú (solo se ve en tablet y celular) */
+    .menu-btn {
+        display: none;
+        margin-left: auto;
+        width: 48px;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 1px solid #3a4a62;
+        border-radius: 12px;
+        color: #f0dcb6;
+        cursor: pointer
+    }
+
+    .menu-btn:hover {
+        border-color: var(--gold)
+    }
+
+    .menu-btn:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px
+    }
+
+    .menu-btn .i-close,
+    .menu-btn[aria-expanded="true"] .i-open {
+        display: none
+    }
+
+    .menu-btn[aria-expanded="true"] .i-close {
+        display: block
+    }
+
     /* ==========================================================
        4. HERO: fondo, título, texto, botones y cita
        ========================================================== */
@@ -1055,7 +1088,43 @@
             margin-top: 14px
         }
 
+        /* Menú desplegable con el botón de las tres rayas */
+        .menu-btn {
+            display: inline-flex
+        }
+
         nav {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            margin: 0;
+            padding: 6px 20px 14px;
+            background: #141c29;
+            border-bottom: 1px solid #2f3a4b;
+            box-shadow: 0 16px 24px rgba(0, 0, 0, .55);
+            font-size: 16px;
+            letter-spacing: .06em
+        }
+
+        .bar.open nav {
+            display: flex
+        }
+
+        nav a {
+            padding: 15px 4px;
+            border-bottom: 1px solid #2f3a4b
+        }
+
+        nav a.on {
+            color: var(--gold)
+        }
+
+        nav svg {
             display: none
         }
 
@@ -1121,5 +1190,30 @@
         footer .wrap {
             flex-direction: column;
             text-align: center
+        }
+    }
+
+    /* Celulares pequeños: logo más compacto para que quepa el botón del menú */
+    @media (max-width: 520px) {
+        .top {
+            gap: 12px;
+            padding: 8px 14px 8px 10px
+        }
+
+        .logo {
+            gap: 10px
+        }
+
+        .logo img {
+            width: 46px;
+            height: 46px
+        }
+
+        .logo b {
+            font-size: 30px
+        }
+
+        .logo i {
+            font-size: 14px
         }
     }
