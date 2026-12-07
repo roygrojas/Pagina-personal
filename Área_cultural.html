@@ -1036,6 +1036,104 @@
                 opacity: .25
             }
         }
+    
+        /* Menú de celular: botón de tres rayas */
+        .menu-btn {
+            display: none;
+            margin-left: auto;
+            width: 48px;
+            height: 48px;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: 1px solid #3a4a62;
+            border-radius: 12px;
+            color: #f0dcb6;
+            cursor: pointer
+        }
+
+        .menu-btn:hover {
+            border-color: var(--gold, #e9a54b)
+        }
+
+        .menu-btn:focus-visible {
+            outline: 2px solid var(--gold, #e9a54b);
+            outline-offset: 2px
+        }
+
+        .menu-btn .i-close,
+        .menu-btn[aria-expanded="true"] .i-open {
+            display: none
+        }
+
+        .menu-btn[aria-expanded="true"] .i-close {
+            display: block
+        }
+
+        @media (max-width: 900px) {
+            .menu-btn {
+                display: inline-flex
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                margin: 0;
+                padding: 6px 20px 14px;
+                background: #141c29;
+                border-bottom: 1px solid #2f3a4b;
+                box-shadow: 0 16px 24px rgba(0, 0, 0, .55);
+                font-size: 16px;
+                letter-spacing: .06em
+            }
+
+            .bar.open nav {
+                display: flex
+            }
+
+            nav a {
+                padding: 15px 4px;
+                border-bottom: 1px solid #2f3a4b
+            }
+
+            nav a.on {
+                color: var(--gold, #e9a54b)
+            }
+
+            nav svg {
+                display: none
+            }
+        }
+
+        @media (max-width: 520px) {
+            .top {
+                gap: 12px;
+                padding: 8px 14px 8px 10px
+            }
+
+            .logo {
+                gap: 10px
+            }
+
+            .logo img {
+                width: 46px;
+                height: 46px
+            }
+
+            .logo b {
+                font-size: 30px
+            }
+
+            .logo i {
+                font-size: 14px
+            }
+        }
     </style>
 </head>
 <!-- ==============   ENCABEZADO NAV: logo y menú =============== -->
@@ -1044,7 +1142,11 @@
         <div class="wrap top">
             <a class="logo" href="index.html" aria-label="Roy Rojas, inicio"><img
                     src= "media/img/logo-personal.JPEG" ><span><b>Roy Rojas</b><i>Psicólogo y Docente</i></span></a>
-            <nav aria-label="Principal"><a href="index.html">Inicio</a><a href="Área_profesional.html">Área
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+                <svg class="i-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                <svg class="i-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </button>
+            <nav id="menu-principal" aria-label="Principal"><a href="index.html">Inicio</a><a href="Área_profesional.html">Área
                     profesional</a><a href="Área_cultural.html">Área cultural</a><a
                     href="Convergencias.html">Convergencias</a><a
                     href="Área_profesional.html#publicaciones">Recursos</a><a href="Área_profesional.html#perfil">Sobre
@@ -1165,6 +1267,21 @@
                 humanidad.</span><b>Roy Rojas</b></div>
     </footer>
     <script>document.querySelector('.vplay').addEventListener('click', function () { var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/w38cerphic4?autoplay=1&rel=0'; f.title = 'Dalí y Disney - Destino'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; this.parentNode.replaceChild(f, this) })</script>
+<script>
+        (function () {
+            var bar = document.querySelector('header.bar'), btn = document.querySelector('.menu-btn'), nav = document.getElementById('menu-principal');
+            if (!bar || !btn || !nav) return;
+            function set(open) {
+                bar.classList.toggle('open', open);
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+            }
+            btn.addEventListener('click', function () { set(!bar.classList.contains('open')); });
+            nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) { set(false); btn.focus(); } });
+            window.matchMedia('(min-width: 901px)').addEventListener('change', function () { set(false); });
+        })();
+    </script>
 </body>
 
 </html>
