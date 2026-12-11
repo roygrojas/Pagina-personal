@@ -1553,6 +1553,25 @@
                 font-size: 20px
             }
         }
+
+        /* Botón para descargar la copia de las entradas (solo con ?exportar) */
+        .exp {
+            position: fixed;
+            left: 50%;
+            bottom: 20px;
+            transform: translateX(-50%);
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px 18px;
+            background: #0c1d30;
+            border: 1px solid var(--gold);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+            color: var(--text);
+            font-weight: 700
+        }
     </style>
 </head>
 
@@ -1625,17 +1644,20 @@
             if (v && typeof v === "object") v = v.processed || v.value || "";
             return strip(String(v || "")).replace(/\s+/g, " ").trim();
         };
-        async function desdeDrupal() {
-            const u = DRUPAL_URL + "/jsonapi/node/" + TIPO + "?filter[status]=1&sort=-created&include=" +
+        async function desdeDrupal(copia) {
+            const u = copia ? "data/entradas.json" : DRUPAL_URL + "/jsonapi/node/" + TIPO + "?filter[status]=1&sort=-created&include=" +
                 [CAMPOS.imagen, CAMPOS.nivel, CAMPOS.archivos].join(",") + "&page[limit]=50";
             const res = await fetch(u, { headers: { Accept: "application/vnd.api+json" } });
             if (!res.ok) throw new Error("Drupal respondió " + res.status);
-            const j = await res.json();
+            const texto = await res.text(), j = JSON.parse(texto);
+            if (!copia) ULTIMO_JSON = texto;
             const origen = new URL(DRUPAL_URL).origin;
             const inc = {}; (j.included || []).forEach(x => inc[x.id] = x);
             const lista = x => Array.isArray(x) ? x : (x ? [x] : []);
             const enlaces = v => lista(v).filter(x => x && x.uri).map(x => ({ url: x.uri, titulo: x.title || "" }));
-            const abs = h => h.replace(/(src|href|poster)="\/(?!\/)/g, '$1="' + origen + "/");
+            const enSitio = u => u.includes("/sites/default/files/") ? "files/" + u.split("/sites/default/files/").pop() : new URL(u, DRUPAL_URL).href;
+            const aqui = u => copia ? enSitio(u) : new URL(u, DRUPAL_URL).href;
+            const abs = h => copia ? h.replace(/(src|href|poster)="(?:https?:\/\/[^"\/]+)?\/(?:[^"]*?\/)?sites\/default\/files\//g, '$1="files/') : h.replace(/(src|href|poster)="\/(?!\/)/g, '$1="' + origen + "/");
             const pad = n => String(n).padStart(2, "0");
             return j.data.map(n => {
                 const a = n.attributes, r = n.relationships || {};
@@ -1648,7 +1670,7 @@
                     const nom = fa.attributes.filename || "archivo";
                     return {
                         nombre: (x.meta && x.meta.description) || nom,
-                        url: new URL(fa.attributes.uri.url, DRUPAL_URL).href,
+                        url: aqui(fa.attributes.uri.url),
                         ext: nom.split(".").pop().toUpperCase(), tam: fa.attributes.filesize || 0
                     };
                 }).filter(Boolean);
@@ -1658,7 +1680,7 @@
                     slug: ((a.path && a.path.alias) || n.id).replace(/^\//, "").replace(/\W+/g, "-"),
                     titulo: a.title, subtitulo: subtituloDe(a), fecha: d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()),
                     etiquetas: tags,
-                    imagen: f && f.attributes.uri ? new URL(f.attributes.uri.url, DRUPAL_URL).href : "",
+                    imagen: f && f.attributes.uri ? aqui(f.attributes.uri.url) : "",
                     resumen: (a.body && a.body.summary) || strip(html).replace(/\s+/g, " ").trim().slice(0, 200) + "…",
                     html, archivos,
                     presentacion: enlaces(a[CAMPOS.presentacion])[0] || null, practicas: enlaces(a[CAMPOS.practicas]), folletos: enlaces(a[CAMPOS.folleto])
@@ -1667,7 +1689,7 @@
         }
 
         /* ================= BLOG ================= */
-        let POSTS = [], AVISO = "";
+        let POSTS = [], AVISO = "", ULTIMO_JSON = "";
         const $ = s => document.querySelector(s);
         const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
         const strip = h => h.replace(/<[^>]+>/g, "");
@@ -1875,10 +1897,21 @@
 
         (async () => {
             try { POSTS = DRUPAL_URL ? await desdeDrupal() : ENTRADAS_LOCALES; }
-            catch (e) { console.error("Drupal:", e); POSTS = ENTRADAS_LOCALES; AVISO = "No se pudo conectar con Drupal; se muestran las entradas guardadas en esta página."; }
+            catch (e) {
+                console.error("Drupal:", e);
+                try { POSTS = await desdeDrupal(true); }
+                catch (e2) { POSTS = ENTRADAS_LOCALES; AVISO = "No se pudo conectar con Drupal; se muestran las entradas guardadas en esta página."; }
+            }
             POSTS.sort((a, b) => b.fecha.localeCompare(a.fecha));
             lateral(); render();
             addEventListener("hashchange", render);
+            // Blog.html?exportar (con Drupal encendido) muestra un botón para descargar la copia de las entradas
+            if (ULTIMO_JSON && new URLSearchParams(location.search).has("exportar")) {
+                const b = document.createElement("div"); b.className = "exp";
+                b.innerHTML = "<span>Copia lista: " + POSTS.length + " entradas</span><button type=\"button\" class=\"btn-leer\">Descargar entradas.json</button>";
+                b.querySelector("button").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ULTIMO_JSON], { type: "application/json" })); a.download = "entradas.json"; a.click(); };
+                document.body.appendChild(b);
+            }
         })();
     </script>
 <script>
