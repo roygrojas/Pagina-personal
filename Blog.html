@@ -1647,7 +1647,7 @@
         async function desdeDrupal(copia) {
             const u = copia ? "data/entradas.json" : DRUPAL_URL + "/jsonapi/node/" + TIPO + "?filter[status]=1&sort=-created&include=" +
                 [CAMPOS.imagen, CAMPOS.nivel, CAMPOS.archivos].join(",") + "&page[limit]=50";
-            const res = await fetch(u, { headers: { Accept: "application/vnd.api+json" } });
+            const res = await fetch(u, { cache: "no-cache", headers: { Accept: "application/vnd.api+json" } });
             if (!res.ok) throw new Error("Drupal respondió " + res.status);
             const texto = await res.text(), j = JSON.parse(texto);
             if (!copia) ULTIMO_JSON = texto;
@@ -1899,7 +1899,12 @@
             try { POSTS = DRUPAL_URL ? await desdeDrupal() : ENTRADAS_LOCALES; }
             catch (e) {
                 console.error("Drupal:", e);
-                try { POSTS = await desdeDrupal(true); }
+                try {
+                    POSTS = await desdeDrupal(true);
+                    // Solo en tu computadora: avisa que se está viendo la copia y no Drupal (los visitantes no ven este aviso)
+                    if (/^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname) || location.protocol === "file:")
+                        AVISO = "Drupal no respondió, así que se muestra la copia guardada del blog (puede estar desactualizada). Revisa que Apache y MySQL estén encendidos en XAMPP.";
+                }
                 catch (e2) { POSTS = ENTRADAS_LOCALES; AVISO = "No se pudo conectar con Drupal; se muestran las entradas guardadas en esta página."; }
             }
             POSTS.sort((a, b) => b.fecha.localeCompare(a.fecha));
