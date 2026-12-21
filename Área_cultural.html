@@ -1036,7 +1036,7 @@
                 opacity: .25
             }
         }
-    
+
         /* Menú de celular: botón de tres rayas */
         .menu-btn {
             display: none;
@@ -1134,31 +1134,209 @@
                 font-size: 14px
             }
         }
+
+        /* ===== Novedades del área (entradas publicadas en Drupal) ===== */
+        .na {
+            padding: 30px 0 6px
+        }
+
+        .na-in {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        .na h2 {
+            margin: 0 0 6px;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: clamp(28px, 3.2vw, 38px);
+            line-height: 1.15;
+            color: #f0dcb6
+        }
+
+        .na-lead {
+            margin: 0 0 20px;
+            color: #aeb9c5;
+            font-size: 16px
+        }
+
+        .na-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 22px
+        }
+
+        .na-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, .16);
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .045);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 2px 4px rgba(0, 0, 0, .3), 0 12px 26px -8px rgba(0, 0, 0, .5)
+        }
+
+        .na-media {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #0c1d30
+        }
+
+        .na-media img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .na-play {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: none;
+            cursor: pointer
+        }
+
+        .na-play .na-ico {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 64px;
+            height: 64px;
+            margin: -32px 0 0 -32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, .6);
+            border: 2px solid #fff;
+            color: #fff;
+            font-size: 24px;
+            padding-left: 4px
+        }
+
+        .na-media iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0
+        }
+
+        .na-body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            gap: 8px;
+            padding: 16px 18px 18px
+        }
+
+        .na-body small {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            color: #e9a54b
+        }
+
+        .na-body h3 {
+            margin: 0;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 25px;
+            line-height: 1.15;
+            color: #f6ecd6
+        }
+
+        .na-body p {
+            margin: 0;
+            color: #c9d1da;
+            line-height: 1.55;
+            font-size: 15.5px
+        }
+
+        .na-act {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-top: auto;
+            padding-top: 10px
+        }
+
+        .na-btn {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 10px 20px;
+            border-radius: 99px;
+            border: 1px solid var(--c1);
+            color: #fff;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--c1), var(--c2));
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .4)
+        }
+
+        .na-btn:hover {
+            filter: brightness(1.15)
+        }
+
+        .na-btn.prof {
+            --c1: #3b5b7c;
+            --c2: #28435e
+        }
+
+        .na-btn.cult {
+            --c1: #8b4b4b;
+            --c2: #6b3030
+        }
+
+        .na-btn.conv {
+            --c1: #8b7355;
+            --c2: #6b563f
+        }
+
+        .na-yt {
+            color: #8db7d8;
+            font-weight: 700;
+            font-size: 14px
+        }
     </style>
 </head>
 <!-- ==============   ENCABEZADO NAV: logo y menú =============== -->
+
 <body>
     <header class="bar">
         <div class="wrap top">
             <a class="logo" href="index.html" aria-label="Roy Rojas, inicio"><img
-                    src= "media/img/logo-personal.JPEG" ><span><b>Roy Rojas</b><i>Psicólogo y Docente</i></span></a>
-            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
-                <svg class="i-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-                <svg class="i-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                    src="media/img/logo-personal.JPEG"><span><b>Roy Rojas</b><i>Psicólogo y Docente</i></span></a>
+            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal"
+                aria-label="Abrir menú">
+                <svg class="i-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+                <svg class="i-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
             </button>
-            <nav id="menu-principal" aria-label="Principal"><a href="index.html">Inicio</a><a href="Área_profesional.html">Área profesional</a><a href="Área_cultural.html" class="on">Área cultural</a><a href="Convergencias.html">Convergencias</a><a href="Blog.html">Blog</a><a href="Área_profesional.html#perfil">Sobre mí</a><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" aria-label="Buscar">
+            <nav id="menu-principal" aria-label="Principal"><a href="index.html">Inicio</a><a
+                    href="Área_profesional.html">Área profesional</a><a href="Área_cultural.html" class="on">Área
+                    cultural</a><a href="Convergencias.html">Convergencias</a><a href="Blog.html">Blog</a><a
+                    href="Área_profesional.html#perfil">Sobre mí</a><svg width="17" height="17" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-label="Buscar">
                     <circle cx="11" cy="11" r="7" />
                     <path d="m20 20-4-4" />
                 </svg></nav>
         </div>
     </header>
-    <section class="ph"><img class="phart"
-            src="media/img/area-cultural.JPEG" alt="Área cultural">
+    <section class="ph"><img class="phart" src="media/img/area-cultural.jpg" alt="Área cultural">
         <div class="wrap">
             <div class="in">
-                <h1 style="display:none">Área cultural</h1><img
-                    src="media/img/titulo-area-cultural.png" alt="Área cultural">
+                <h1 style="display:none">Área cultural</h1><img src="media/img/titulo-area-cultural.png"
+                    alt="Área cultural">
                 <p>Un espacio abierto a todas las artes. Exposiciones de artistas, artículos y videos para mirar el arte
                     desde una mirada psicológica.</p>
                 <div class="btns"><a class="btn fill" href="#exposiciones">Ver exposiciones</a><a class="btn"
@@ -1167,6 +1345,14 @@
         </div>
     </section>
     <main>
+        <section class="na" id="novedades" hidden>
+            <div class="na-in">
+                <h2>Novedades del Área cultural</h2>
+                <p class="na-lead">Entradas más recientes de esta área.</p>
+                <div class="na-grid"></div>
+            </div>
+        </section>
+
         <section class="sec" id="artes">
             <div class="wrap">
                 <h2>Todas las artes</h2>
@@ -1236,7 +1422,7 @@
                 <p class="lead">Videos sobre arte, cultura y mente.</p>
                 <article class="vcard">
                     <div class="vframe"><button class="vplay" type="button" aria-label="Reproducir el video"><img
-                                src= "./media/img/dali-walt-destino.png"><span class="play">▶</span></button></div>
+                                src="./media/img/dali-walt-destino.png"><span class="play">▶</span></button></div>
                     <div class="vtxt"><small>VIDEO DESTACADO</small>
                         <h5>Dalí y Disney — Destino</h5>
                         <p>Surrealismo y animación: el sueño hecho imagen en movimiento.</p><a class="ytlink"
@@ -1262,19 +1448,71 @@
                 humanidad.</span><b>Roy Rojas</b></div>
     </footer>
     <script>document.querySelector('.vplay').addEventListener('click', function () { var f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/w38cerphic4?autoplay=1&rel=0'; f.title = 'Dalí y Disney - Destino'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; this.parentNode.replaceChild(f, this) })</script>
-<script>
+    <script>
+            (function () {
+                var bar = document.querySelector('header.bar'), btn = document.querySelector('.menu-btn'), nav = document.getElementById('menu-principal');
+                if (!bar || !btn || !nav) return;
+                function set(open) {
+                    bar.classList.toggle('open', open);
+                    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+                }
+                btn.addEventListener('click', function () { set(!bar.classList.contains('open')); });
+                nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+                document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) { set(false); btn.focus(); } });
+                window.matchMedia('(min-width: 901px)').addEventListener('change', function () { set(false); });
+            })();
+    </script>
+    <script>
+        /* Novedades del área: lee las entradas de Drupal de esta área (o la copia data/destacadas.json). Si no hay ninguna, la sección queda oculta. */
         (function () {
-            var bar = document.querySelector('header.bar'), btn = document.querySelector('.menu-btn'), nav = document.getElementById('menu-principal');
-            if (!bar || !btn || !nav) return;
-            function set(open) {
-                bar.classList.toggle('open', open);
-                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-                btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+            var AREA = "cultural", DRUPAL_URL = "http://localhost/drupal", TIPO = "entrada_destacada";
+            var CAMPOS = { area: "field_area", rotulo: "field_rotulo", imagen: "field_imagen", video: "field_video", destino: "field_destino", boton: "field_texto_boton" };
+            var CLASE = { profesional: "prof", cultural: "cult", convergencias: "conv" };
+            var sec = document.getElementById("novedades"); if (!sec) return;
+            var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+            var texto = function (h) { var d = document.createElement("div"); d.innerHTML = h || ""; return (d.textContent || "").replace(/\s+/g, " ").trim(); };
+            var lista = function (x) { return Array.isArray(x) ? x : (x ? [x] : []); };
+            var ytId = function (u) { var m = String(u || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/); return m ? m[1] : ""; };
+            async function pide(copia) {
+                var res = copia ? await fetch("data/destacadas.json", { cache: "no-cache" })
+                    : await fetch(DRUPAL_URL + "/jsonapi/node/" + TIPO + "?filter[status]=1&filter[" + CAMPOS.area + "]=" + AREA + "&sort=-sticky,-created&include=" + CAMPOS.imagen + "&page[limit]=12", { cache: "no-cache", headers: { Accept: "application/vnd.api+json" } });
+                if (!res.ok) throw new Error("sin datos " + res.status);
+                return res.json();
             }
-            btn.addEventListener('click', function () { set(!bar.classList.contains('open')); });
-            nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) { set(false); btn.focus(); } });
-            window.matchMedia('(min-width: 901px)').addEventListener('change', function () { set(false); });
+            function entradas(j, copia) {
+                var inc = {}; (j.included || []).forEach(function (x) { inc[x.id] = x; });
+                var url = function (u) { return copia ? (u.indexOf("/sites/default/files/") >= 0 ? "files/" + u.split("/sites/default/files/").pop() : u) : new URL(u, DRUPAL_URL).href; };
+                return (j.data || []).filter(function (n) { return n.attributes[CAMPOS.area] === AREA; }).map(function (n) {
+                    var a = n.attributes, rel = n.relationships || {}, b = a.body || {}, v = lista(a[CAMPOS.video])[0];
+                    var f = lista(rel[CAMPOS.imagen] && rel[CAMPOS.imagen].data).map(function (x) { return inc[x.id]; })[0], t = texto(b.processed || b.value);
+                    return {
+                        titulo: a.title, rotulo: a[CAMPOS.rotulo] || "", imagen: f && f.attributes.uri ? url(f.attributes.uri.url) : "", video: v && v.uri ? v.uri : "",
+                        resumen: b.summary || t.slice(0, 200) + (t.length > 200 ? "…" : ""), destino: a[CAMPOS.destino] || "", boton: a[CAMPOS.boton] || ""
+                    };
+                });
+            }
+            function tarjeta(e) {
+                var yt = ytId(e.video), img = e.imagen || (yt ? "https://img.youtube.com/vi/" + yt + "/hqdefault.jpg" : "");
+                var medio = yt ? '<div class="na-media"><button class="na-play" type="button" data-yt="' + esc(yt) + '" data-t="' + esc(e.titulo) + '" aria-label="Reproducir el video"><img src="' + esc(img) + '" alt=""><span class="na-ico">▶</span></button></div>'
+                    : (img ? '<div class="na-media"><img src="' + esc(img) + '" alt=""></div>' : "");
+                var boton = e.destino ? '<a class="na-btn ' + CLASE[AREA] + '" href="' + esc(e.destino) + '">' + esc((e.boton ? e.boton.replace(/\s*[→>]\s*$/, "") : "Leer más") + " →") + "</a>" : "";
+                var ytl = yt ? '<a class="na-yt" href="https://www.youtube.com/watch?v=' + esc(yt) + '" target="_blank" rel="noopener">Ver en YouTube ↗</a>' : "";
+                return '<article class="na-card">' + medio + '<div class="na-body">' + (e.rotulo ? "<small>" + esc(e.rotulo.toUpperCase()) + "</small>" : "") + "<h3>" + esc(e.titulo) + "</h3><p>" + esc(e.resumen) + "</p>" +
+                    (boton || ytl ? '<div class="na-act">' + boton + ytl + "</div>" : "") + "</div></article>";
+            }
+            document.addEventListener("click", function (ev) {
+                var b = ev.target.closest(".na-play[data-yt]"); if (!b) return;
+                var f = document.createElement("iframe"); f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0"; f.title = b.getAttribute("data-t") || "Video";
+                f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; b.parentNode.replaceChild(f, b);
+            });
+            (async function () {
+                var lst = [];
+                try { lst = entradas(await pide(false), false); }
+                catch (e) { try { lst = entradas(await pide(true), true); } catch (e2) { lst = []; } }
+                if (!lst.length) return;
+                sec.querySelector(".na-grid").innerHTML = lst.map(tarjeta).join(""); sec.hidden = false;
+            })();
         })();
     </script>
 </body>
