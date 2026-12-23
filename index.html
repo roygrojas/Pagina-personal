@@ -273,102 +273,187 @@
   </script>
   <!-- ===== ENTRADAS DESTACADAS DESDE DRUPAL (si Drupal y la copia no responden, se queda el contenido de arriba) ===== -->
   <script>
-    (function () {
-      var DRUPAL_URL = "http://localhost/drupal";           // dirección de tu Drupal (sin / al final)
-      var TIPO = "entrada_destacada";                        // nombre de máquina del tipo de contenido
-      var CAMPOS = {
-        area: "field_area", rotulo: "field_rotulo", seccion: "field_seccion", imagen: "field_imagen",
-        video: "field_video", destino: "field_destino", boton: "field_texto_boton"
-      };
-      var AREAS = {
-        profesional: { nombre: "Área profesional", clase: "prof", pagina: "Área_profesional.html" },
-        cultural: { nombre: "Área cultural", clase: "cult", pagina: "Área_cultural.html" },
-        convergencias: { nombre: "Convergencias", clase: "conv", pagina: "Convergencias.html" }
-      };
-      var viejas = ["convergencias", "mente-y-creacion"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
-      if (!viejas.length) return;
-      var ULTIMO_JSON = "";
-      var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-      var texto = function (h) { var d = document.createElement("div"); d.innerHTML = h || ""; return (d.textContent || "").replace(/\s+/g, " ").trim(); };
-      var lista = function (x) { return Array.isArray(x) ? x : (x ? [x] : []); };
-      var ytId = function (u) { var m = String(u || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/); return m ? m[1] : ""; };
+  (function () {
+    var DRUPAL_URL = "http://localhost/drupal";
+    var TIPO = "entrada_destacada";
+    var CAMPOS = {
+      area: "field_area",
+      rotulo: "field_rotulo",
+      seccion: "field_seccion",
+      imagen: "field_imagen",
+      video: "field_video",
+      destino: "field_destino",
+      boton: "field_texto_boton"
+    };
+    var AREAS = {
+      profesional: { nombre: "Área profesional", clase: "prof", pagina: "Área_profesional.html" },
+      cultural: { nombre: "Área cultural", clase: "cult", pagina: "Área_cultural.html" },
+      convergencias: { nombre: "Convergencias", clase: "conv", pagina: "Convergencias.html" }
+    };
+    var viejas = ["convergencias", "mente-y-creacion"]
+      .map(function (id) { return document.getElementById(id); })
+      .filter(Boolean);
+    if (!viejas.length) return;
 
-      async function pide(copia) {
-        var res;
-        if (copia) res = await fetch("data/destacadas.json", { cache: "no-cache" });
-        else res = await fetch(DRUPAL_URL + "/jsonapi/node/" + TIPO + "?filter[status]=1&sort=-sticky,-created&include=" + CAMPOS.imagen + "&page[limit]=12",
-          { cache: "no-cache", headers: { Accept: "application/vnd.api+json" } });
-        if (!res.ok) throw new Error("sin datos " + res.status);
-        var t = await res.text(); if (!copia) ULTIMO_JSON = t;
-        return JSON.parse(t);
-      }
-
-      function entradas(j, copia) {
-        var inc = {}; (j.included || []).forEach(function (x) { inc[x.id] = x; });
-        var url = function (u) { return copia ? (u.indexOf("/sites/default/files/") >= 0 ? "files/" + u.split("/sites/default/files/").pop() : u) : new URL(u, DRUPAL_URL).href; };
-        return (j.data || []).map(function (n) {
-          var a = n.attributes, rel = n.relationships || {}, f = lista(rel[CAMPOS.imagen] && rel[CAMPOS.imagen].data).map(function (x) { return inc[x.id]; })[0];
-          var v = lista(a[CAMPOS.video])[0], b = a.body || {};
-          return {
-            titulo: a.title, area: AREAS[a[CAMPOS.area]] ? a[CAMPOS.area] : "", rotulo: a[CAMPOS.rotulo] || "", seccion: a[CAMPOS.seccion] || "",
-            imagen: f && f.attributes.uri ? url(f.attributes.uri.url) : "", video: v && v.uri ? v.uri : "",
-            resumen: b.summary || texto(b.processed || b.value).slice(0, 220) + ((texto(b.processed || b.value).length > 220) ? "…" : ""),
-            destino: a[CAMPOS.destino] || "", boton: a[CAMPOS.boton] || ""
-          };
-        });
-      }
-
-      function tarjeta(e, i) {
-        var ar = AREAS[e.area] || { nombre: "", clase: "", pagina: "#" }, yt = ytId(e.video);
-        var img = e.imagen || (yt ? "https://img.youtube.com/vi/" + yt + "/hqdefault.jpg" : "");
-        var marco = yt ? '<div class="vframe"><button class="vplay" type="button" data-yt="' + esc(yt) + '" data-t="' + esc(e.titulo) + '" aria-label="Reproducir el video"><img src="' + esc(img) + '" alt=""><span class="play">▶</span></button></div>'
-          : (img ? '<div class="vframe"><img src="' + esc(img) + '" alt=""></div>' : "");
-        var boton = e.boton ? e.boton.replace(/\s*[→>]\s*$/, "") + " →" : "Explorar área →";
-        var txt = '<div class="vtxt"><small>' + esc((e.rotulo || ar.nombre).toUpperCase()) + '</small><h5>' + esc(e.titulo) + "</h5><p>" + esc(e.resumen) + "</p>" +
-          '<div class="vact"><a class="btn ' + ar.clase + '" href="' + esc(e.destino || ar.pagina) + '">' + esc(boton) + "</a>" +
-          (yt ? '<a class="ytlink" href="https://www.youtube.com/watch?v=' + esc(yt) + '" target="_blank" rel="noopener">Ver en YouTube ↗</a>' : "") + "</div></div>";
-        var rev = i % 2 === 1 && marco;
-        return '<article class="vcard' + (rev ? " rev" : "") + '">' + (rev ? txt + marco : marco + txt) + "</article>";
-      }
-
-      function pinta(lst) {
-        var grupos = [], porNombre = {};
-        lst.forEach(function (e) {
-          var nombre = e.seccion || (AREAS[e.area] ? AREAS[e.area].nombre : "Destacados");
-          if (!porNombre[nombre]) { porNombre[nombre] = []; grupos.push(nombre); }
-          porNombre[nombre].push(e);
-        });
-        var n = 0, html = grupos.map(function (g) {
-          return '<section class="band wrap wide" data-dest><h4>' + esc(g) + "</h4>" + porNombre[g].map(function (e) { return tarjeta(e, n++); }).join("") + "</section>";
-        }).join("");
-        viejas[0].insertAdjacentHTML("beforebegin", html);
-        viejas.forEach(function (s) { s.remove(); });
-      }
-
-      document.addEventListener("click", function (e) {
-        var b = e.target.closest(".vplay[data-yt]"); if (!b) return;
-        var f = document.createElement("iframe");
-        f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0"; f.title = b.getAttribute("data-t") || "Video";
-        f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; b.parentNode.replaceChild(f, b);
+    var ULTIMO_JSON = "";
+    var esc = function (s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
       });
+    };
+    var texto = function (h) {
+      var d = document.createElement("div");
+      d.innerHTML = h || "";
+      return (d.textContent || "").replace(/\s+/g, " ").trim();
+    };
+    var lista = function (x) { return Array.isArray(x) ? x : (x ? [x] : []); };
+    var claveArea = function (v) {
+      var t = String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      return /profes/.test(t) ? "profesional" : /cultur/.test(t) ? "cultural" : /converg/.test(t) ? "convergencias" : "";
+    };
+    var ytId = function (u) {
+      var m = String(u || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/);
+      return m ? m[1] : "";
+    };
+    var hrefLectura = function (destino, id) {
+      var fallback = "articulo.html#" + encodeURIComponent(id);
+      var raw = "";
+      if (typeof destino === "string") raw = destino.trim();
+      else if (destino && typeof destino === "object") raw = String(destino.uri || destino.url || "").trim();
 
-      (async function () {
-        var lst = [], copia = false;
-        try { lst = entradas(await pide(false), false); }
-        catch (e) { try { copia = true; lst = entradas(await pide(true), true); } catch (e2) { lst = []; } }
-        if (!lst.length) return;                      // sin entradas: se queda el contenido original de la página
-        pinta(lst);
-        if (ULTIMO_JSON && new URLSearchParams(location.search).has("exportar")) {
-          var d = document.createElement("div");
-          d.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:flex;gap:16px;align-items:center;padding:12px 18px;background:#0c1d30;border:1px solid #e9a54b;border-radius:16px;color:#ece6da;font-weight:700";
-          d.innerHTML = "<span>Copia lista: " + lst.length + " destacadas</span>";
-          var bt = document.createElement("button"); bt.type = "button"; bt.className = "btn fill"; bt.textContent = "Descargar destacadas.json";
-          bt.onclick = function () { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ULTIMO_JSON], { type: "application/json" })); a.download = "destacadas.json"; a.click(); };
-          d.appendChild(bt); document.body.appendChild(d);
+      if (!raw) return fallback;
+      // Solo respeta URLs externas reales; ignora páginas locales de área o rutas de Drupal
+      if (/^https?:\/\//i.test(raw) && !/^(https?:\/\/)?(localhost|127\.0\.0\.1)(\/drupal|\/PAGINA)?(\/|$)/i.test(raw)) {
+        return raw;
+      }
+      return fallback;
+    };
+
+    async function pide(copia) {
+      var res = copia
+        ? await fetch("data/destacadas.json", { cache: "no-cache" })
+        : await fetch(
+            DRUPAL_URL + "/jsonapi/node/" + TIPO + "?filter[status]=1&sort=-sticky,-created&include=" + CAMPOS.imagen + "&page[limit]=12",
+            { cache: "no-cache", headers: { Accept: "application/vnd.api+json" } }
+          );
+      if (!res.ok) throw new Error("sin datos " + res.status);
+      var t = await res.text();
+      if (!copia) ULTIMO_JSON = t;
+      return JSON.parse(t);
+    }
+
+    function entradas(j, copia) {
+      var inc = {};
+      (j.included || []).forEach(function (x) { inc[x.id] = x; });
+      var urlImg = function (u) {
+        if (!u) return "";
+        if (copia) {
+          return u.indexOf("/sites/default/files/") >= 0
+            ? "files/" + u.split("/sites/default/files/").pop()
+            : u;
         }
-      })();
+        return new URL(u, DRUPAL_URL).href;
+      };
+
+      return (j.data || []).map(function (n) {
+        var a = n.attributes || {};
+        var rel = n.relationships || {};
+        var f = lista(rel[CAMPOS.imagen] && rel[CAMPOS.imagen].data).map(function (x) { return inc[x.id]; }).filter(Boolean)[0];
+        var vRaw = lista(a[CAMPOS.video])[0];
+        var video = typeof vRaw === "string" ? vRaw : (vRaw && (vRaw.uri || vRaw.url || vRaw.value)) || "";
+        var b = a.body || {};
+        var plano = texto(b.processed || b.value);
+        var uriImg = f && f.attributes && f.attributes.uri ? f.attributes.uri.url : "";
+
+        return {
+          id: n.id,
+          titulo: a.title || "Sin título",
+          area: claveArea(a[CAMPOS.area]),
+          rotulo: a[CAMPOS.rotulo] || "",
+          seccion: a[CAMPOS.seccion] || "",
+          imagen: urlImg(uriImg),
+          video: video,
+          resumen: b.summary ? texto(b.summary) : plano.slice(0, 220) + (plano.length > 220 ? "…" : ""),
+          destino: a[CAMPOS.destino] || "",
+          boton: a[CAMPOS.boton] || ""
+        };
+      });
+    }
+
+    function tarjeta(e, i) {
+      var ar = AREAS[e.area] || { nombre: "", clase: "", pagina: "#" };
+      var yt = ytId(e.video);
+      var img = e.imagen || (yt ? "https://img.youtube.com/vi/" + yt + "/hqdefault.jpg" : "");
+      var marco = yt
+        ? '<div class="vframe"><button class="vplay" type="button" data-yt="' + esc(yt) + '" data-t="' + esc(e.titulo) + '" aria-label="Reproducir el video"><img src="' + esc(img) + '" alt="' + esc(e.titulo) + '"><span class="play">▶</span></button></div>'
+        : (img ? '<div class="vframe"><img src="' + esc(img) + '" alt="' + esc(e.titulo) + '"></div>' : "");
+      var boton = (e.boton ? e.boton.replace(/\s*[→>]\s*$/, "") : "Leer artículo") + " →";
+      var href = hrefLectura(e.destino, e.id);
+      var txt =
+        '<div class="vtxt"><small>' + esc((e.rotulo || ar.nombre || "DESTACADO").toUpperCase()) + '</small>' +
+        '<h5>' + esc(e.titulo) + '</h5><p>' + esc(e.resumen) + '</p>' +
+        '<div class="vact"><a class="btn ' + esc(ar.clase) + '" href="' + esc(href) + '">' + esc(boton) + '</a>' +
+        (yt ? '<a class="ytlink" href="https://www.youtube.com/watch?v=' + esc(yt) + '" target="_blank" rel="noopener">Ver en YouTube ↗</a>' : '') +
+        '</div></div>';
+      var rev = i % 2 === 1 && marco;
+      return '<article class="vcard' + (rev ? " rev" : "") + '">' + (rev ? txt + marco : marco + txt) + "</article>";
+    }
+
+    function pinta(lst) {
+      var grupos = [], porNombre = {};
+      lst.forEach(function (e) {
+        var nombre = e.seccion || (AREAS[e.area] ? AREAS[e.area].nombre : "Destacados");
+        if (!porNombre[nombre]) { porNombre[nombre] = []; grupos.push(nombre); }
+        porNombre[nombre].push(e);
+      });
+      var n = 0;
+      var html = grupos.map(function (g) {
+        return '<section class="band wrap wide" data-dest><h4>' + esc(g) + '</h4>' +
+          porNombre[g].map(function (e) { return tarjeta(e, n++); }).join("") +
+          '</section>';
+      }).join("");
+      viejas[0].insertAdjacentHTML("beforebegin", html);
+      viejas.forEach(function (s) { s.remove(); });
+    }
+
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest(".vplay[data-yt]");
+      if (!b) return;
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + b.getAttribute("data-yt") + "?autoplay=1&rel=0";
+      f.title = b.getAttribute("data-t") || "Video";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      b.parentNode.replaceChild(f, b);
+    });
+
+    (async function () {
+      var lst = [];
+      try { lst = entradas(await pide(false), false); }
+      catch (e) { try { lst = entradas(await pide(true), true); } catch (e2) { lst = []; } }
+      if (!lst.length) return;
+      pinta(lst);
+
+      if (ULTIMO_JSON && new URLSearchParams(location.search).has("exportar")) {
+        var d = document.createElement("div");
+        d.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:flex;gap:16px;align-items:center;padding:12px 18px;background:#0c1d30;border:1px solid #e9a54b;border-radius:16px;color:#ece6da;font-weight:700";
+        d.innerHTML = "<span>Copia lista: " + lst.length + " destacadas</span>";
+        var bt = document.createElement("button");
+        bt.type = "button";
+        bt.className = "btn fill";
+        bt.textContent = "Descargar destacadas.json";
+        bt.onclick = function () {
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([ULTIMO_JSON], { type: "application/json" }));
+          a.download = "destacadas.json";
+          a.click();
+        };
+        d.appendChild(bt);
+        document.body.appendChild(d);
+      }
     })();
-  </script>
+  })();
+</script>
 </body>
 
 </html>

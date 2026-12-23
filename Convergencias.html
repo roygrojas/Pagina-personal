@@ -1193,8 +1193,9 @@
             </div>
         </div>
     </section>
-    <main>
 <section class="na" id="novedades" hidden><div class="na-in"><h2>Novedades en Convergencias</h2><p class="na-lead">Entradas más recientes de esta área.</p><div class="na-grid"></div></div></section>
+
+    <main>
 
         <section class="sec" id="que-es">
             <div class="wrap">
@@ -1287,28 +1288,59 @@
         var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
         var texto = function (h) { var d = document.createElement("div"); d.innerHTML = h || ""; return (d.textContent || "").replace(/\s+/g, " ").trim(); };
         var lista = function (x) { return Array.isArray(x) ? x : (x ? [x] : []); };
+        var claveArea = function (v) { var t = String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return /profes/.test(t) ? "profesional" : /cultur/.test(t) ? "cultural" : /converg/.test(t) ? "convergencias" : ""; };
         var ytId = function (u) { var m = String(u || "").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([\w-]{11})/); return m ? m[1] : ""; };
+        var hrefLectura = function (destino, id) {
+            var fallback = "articulo.html#" + encodeURIComponent(id);
+            var raw = "";
+            if (typeof destino === "string") raw = destino.trim();
+            else if (destino && typeof destino === "object") raw = String(destino.uri || destino.url || "").trim();
+            if (!raw || raw === "<nolink>" || raw === "<none>" || /^(entity:|internal:)/i.test(raw)) return fallback;
+            if (/\/node\/\d+/i.test(raw) || /Convergencias\.html/i.test(raw)) return fallback;
+            if (/^https?:\/\//i.test(raw)) {
+                try {
+                    var u = new URL(raw);
+                    var base = new URL(DRUPAL_URL);
+                    if (u.hostname === base.hostname && /^\/(drupal|PAGINA)(\/|$)/i.test(u.pathname)) return fallback;
+                    return raw;
+                } catch (e) {
+                    return fallback;
+                }
+            }
+            return fallback;
+        };
+
         async function pide(copia) {
             var res = copia ? await fetch("data/destacadas.json", { cache: "no-cache" })
-                : await fetch(DRUPAL_URL + "/jsonapi/node/" + TIPO + "?filter[status]=1&filter[" + CAMPOS.area + "]=" + AREA + "&sort=-sticky,-created&include=" + CAMPOS.imagen + "&page[limit]=12", { cache: "no-cache", headers: { Accept: "application/vnd.api+json" } });
+                : await fetch(DRUPAL_URL + "/jsonapi/node/" + TIPO + "?filter[status]=1&sort=-sticky,-created&include=" + CAMPOS.imagen + "&page[limit]=30", { cache: "no-cache", headers: { Accept: "application/vnd.api+json" } });
             if (!res.ok) throw new Error("sin datos " + res.status);
             return res.json();
         }
         function entradas(j, copia) {
             var inc = {}; (j.included || []).forEach(function (x) { inc[x.id] = x; });
             var url = function (u) { return copia ? (u.indexOf("/sites/default/files/") >= 0 ? "files/" + u.split("/sites/default/files/").pop() : u) : new URL(u, DRUPAL_URL).href; };
-            return (j.data || []).filter(function (n) { return n.attributes[CAMPOS.area] === AREA; }).map(function (n) {
-                var a = n.attributes, rel = n.relationships || {}, b = a.body || {}, v = lista(a[CAMPOS.video])[0];
-                var f = lista(rel[CAMPOS.imagen] && rel[CAMPOS.imagen].data).map(function (x) { return inc[x.id]; })[0], t = texto(b.processed || b.value);
-                return { titulo: a.title, rotulo: a[CAMPOS.rotulo] || "", imagen: f && f.attributes.uri ? url(f.attributes.uri.url) : "", video: v && v.uri ? v.uri : "",
-                         resumen: b.summary || t.slice(0, 200) + (t.length > 200 ? "…" : ""), destino: a[CAMPOS.destino] || "", boton: a[CAMPOS.boton] || "" };
+            return (j.data || []).filter(function (n) { return claveArea((n.attributes || {})[CAMPOS.area]) === AREA; }).map(function (n) {
+                var a = n.attributes || {}, rel = n.relationships || {}, b = a.body || {}, v = lista(a[CAMPOS.video])[0];
+                var f = lista(rel[CAMPOS.imagen] && rel[CAMPOS.imagen].data).map(function (x) { return inc[x.id]; }).filter(Boolean)[0], t = texto(b.processed || b.value);
+                var vUrl = typeof v === "string" ? v : (v && (v.uri || v.url || v.value)) || "";
+                return {
+                    id: n.id,
+                    titulo: a.title || "Sin título",
+                    rotulo: a[CAMPOS.rotulo] || "",
+                    imagen: f && f.attributes && f.attributes.uri ? url(f.attributes.uri.url) : "",
+                    video: vUrl,
+                    resumen: b.summary || t.slice(0, 200) + (t.length > 200 ? "…" : ""),
+                    destino: a[CAMPOS.destino] || "",
+                    boton: a[CAMPOS.boton] || ""
+                };
             });
         }
         function tarjeta(e) {
             var yt = ytId(e.video), img = e.imagen || (yt ? "https://img.youtube.com/vi/" + yt + "/hqdefault.jpg" : "");
             var medio = yt ? '<div class="na-media"><button class="na-play" type="button" data-yt="' + esc(yt) + '" data-t="' + esc(e.titulo) + '" aria-label="Reproducir el video"><img src="' + esc(img) + '" alt=""><span class="na-ico">▶</span></button></div>'
                         : (img ? '<div class="na-media"><img src="' + esc(img) + '" alt=""></div>' : "");
-            var boton = e.destino ? '<a class="na-btn ' + CLASE[AREA] + '" href="' + esc(e.destino) + '">' + esc((e.boton ? e.boton.replace(/\s*[→>]\s*$/, "") : "Leer más") + " →") + "</a>" : "";
+            var href = hrefLectura(e.destino, e.id);
+            var boton = '<a class="na-btn ' + CLASE[AREA] + '" href="' + esc(href) + '">' + esc((e.boton ? e.boton.replace(/\s*[→>]\s*$/, "") : "Leer artículo") + " →") + "</a>";
             var ytl = yt ? '<a class="na-yt" href="https://www.youtube.com/watch?v=' + esc(yt) + '" target="_blank" rel="noopener">Ver en YouTube ↗</a>' : "";
             return '<article class="na-card">' + medio + '<div class="na-body">' + (e.rotulo ? "<small>" + esc(e.rotulo.toUpperCase()) + "</small>" : "") + "<h3>" + esc(e.titulo) + "</h3><p>" + esc(e.resumen) + "</p>" +
                    (boton || ytl ? '<div class="na-act">' + boton + ytl + "</div>" : "") + "</div></article>";
@@ -1327,6 +1359,5 @@
         })();
     })();
 </script>
-</body>
 
 </html>

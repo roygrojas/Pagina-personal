@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico de las entradas destacadas</title>
+<style>
+  body { margin: 0; padding: 28px 18px 60px; background: #0c1d30; color: #ece6da; font: 17px/1.55 system-ui, Segoe UI, sans-serif }
+  main { max-width: 860px; margin: 0 auto }
+  h1 { font: 700 30px Georgia, serif; color: #f0dcb6; margin: 0 0 6px }
+  h2 { font: 700 21px Georgia, serif; color: #f0dcb6; margin: 30px 0 10px }
+  p { margin: 0 0 12px; color: #b8c4d0 }
+  .f { display: flex; gap: 12px; padding: 10px 14px; margin-bottom: 8px; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12) }
+  .f b { flex: none; width: 26px; text-align: center }
+  .ok b { color: #5fd38d } .mal b { color: #ff7b72 } .av b { color: #f2c14e }
+  .f small { display: block; color: #9fb0c0; font-size: 15px }
+  a { color: #8db7d8 } code { background: rgba(255,255,255,.1); padding: 1px 6px; border-radius: 5px }
+</style>
+</head>
+<body>
+<main>
+  <h1>Diagnóstico de las entradas destacadas</h1>
+  <p>Esta página revisa tus archivos y tu Drupal, y te dice qué falta. Ábrela siempre como <code>http://localhost/PAGINA/diagnostico.html</code> (no con doble clic en el archivo).</p>
+  <div id="fuera"></div>
+  <h2>1. Archivos de la página</h2><div id="archivos"></div>
+  <h2>2. Drupal</h2><div id="drupal"></div>
+  <h2>3. Entradas destacadas encontradas</h2><div id="entradas"></div>
+  <h2>4. Copia para Netlify</h2><div id="copia"></div>
+</main>
+<script>
+  var DRUPAL_URL = "http://localhost/drupal", TIPO = "entrada_destacada";
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var claveArea = function (v) { var t = String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); return /profes/.test(t) ? "profesional" : /cultur/.test(t) ? "cultural" : /converg/.test(t) ? "convergencias" : ""; };
+  function linea(donde, tipo, titulo, detalle) {
+    var d = document.createElement("div"); d.className = "f " + tipo;
+    d.innerHTML = "<b>" + (tipo === "ok" ? "✔" : tipo === "mal" ? "✖" : "⚠") + "</b><div>" + titulo + (detalle ? "<small>" + detalle + "</small>" : "") + "</div>";
+    document.getElementById(donde).appendChild(d);
+  }
+  (async function () {
+    if (location.protocol === "file:") linea("fuera", "mal", "La página está abierta como archivo.", "Ábrela con la dirección <code>http://localhost/PAGINA/diagnostico.html</code> y con Apache encendido en XAMPP.");
+    // 1) Archivos
+    var archivos = [["index.html", true], ["articulo.html", false], ["Área_cultural.html", true], ["Convergencias.html", true], ["Área_profesional.html", true]];
+    for (var i = 0; i < archivos.length; i++) {
+      var nombre = archivos[i][0], debeTener = archivos[i][1];
+      try {
+        var r = await fetch(encodeURI(nombre), { cache: "no-store" });
+        if (!r.ok) { linea("archivos", "mal", "<code>" + nombre + "</code> no está en la carpeta.", "Cópialo a <code>C:\\xampp\\htdocs\\PAGINA</code> (error " + r.status + ")."); continue; }
+        var t = await r.text();
+        if (debeTener && t.indexOf("entrada_destacada") < 0) linea("archivos", "mal", "<code>" + nombre + "</code> es la versión <b>anterior</b>.", "Reemplázalo por el archivo nuevo, y recarga con Ctrl + F5.");
+        else linea("archivos", "ok", "<code>" + nombre + "</code> está y es la versión nueva.");
+      } catch (e) { linea("archivos", "mal", "No se pudo revisar <code>" + nombre + "</code>.", "¿Está encendido Apache?"); }
+    }
+    // 2) Drupal
+    var lista = null;
+    try {
+      var rd = await fetch(DRUPAL_URL + "/jsonapi/node/" + TIPO + "?filter[status]=1&sort=-sticky,-created&include=field_imagen&page[limit]=30", { cache: "no-store", headers: { Accept: "application/vnd.api+json" } });
+      if (rd.status === 200) { lista = await rd.json(); linea("drupal", "ok", "Drupal responde y el tipo de contenido <code>" + TIPO + "</code> existe."); }
+      else if (rd.status === 404) linea("drupal", "mal", "El tipo de contenido <code>" + TIPO + "</code> no existe con ese nombre.", "Mira en Estructura → Tipos de contenido cómo se llama el tuyo (nombre de sistema) y dímelo.");
+      else if (rd.status === 403) linea("drupal", "mal", "Drupal no deja ver ese contenido a visitantes (error 403).", "En Personas → Permisos, marca «Ver contenido publicado» para «Usuario anónimo».");
+      else if (rd.status === 400) linea("drupal", "mal", "Drupal respondió 400: falta un campo.", "Revisa que el campo <code>field_imagen</code> exista en este tipo de contenido (reutilízalo si no está).");
+      else linea("drupal", "mal", "Drupal respondió con el error " + rd.status + ".", "Prueba Configuración → Desarrollo → Rendimiento → Borrar todas las cachés.");
+    } catch (e) { linea("drupal", "mal", "No se pudo conectar con Drupal.", "Enciende Apache y MySQL en XAMPP, y revisa que <code>" + DRUPAL_URL + "</code> abra."); }
+    // 3) Entradas
+    if (lista) {
+      if (!lista.data.length) linea("entradas", "av", "No hay ninguna entrada <b>publicada</b> de este tipo.", "Edita la entrada y revisa que el interruptor diga «Publicado», y guarda.");
+      for (var k = 0; k < lista.data.length; k++) {
+        var n = lista.data[k], a = n.attributes, area = claveArea(a.field_area), cuerpo = (a.body && (a.body.processed || a.body.value)) || "";
+        var estado = "ok", notas = [];
+        if (!area) { estado = "av"; notas.push("el campo <b>Área</b> está vacío o no se reconoce (valor: <code>" + esc(a.field_area) + "</code>); no saldrá en ninguna página de área"); }
+        if (!cuerpo.replace(/<[^>]*>/g, "").trim()) { estado = "av"; notas.push("el <b>cuerpo</b> está vacío: el artículo se abriría sin texto"); }
+        var una = "?";
+        try { una = (await fetch(DRUPAL_URL + "/jsonapi/node/" + TIPO + "/" + n.id + "?include=field_imagen", { cache: "no-store" })).status; } catch (e) { una = "sin conexión"; }
+        if (una !== 200) { estado = "mal"; notas.push("Drupal no entrega esta entrada sola (error " + una + ")"); }
+        linea("entradas", estado, "<b>" + esc(a.title) + "</b> — área: " + (area || "sin área") + (a.field_destino ? " — botón a: <code>" + esc(a.field_destino) + "</code>" : ""),
+              (notas.length ? notas.join("; ") + ".<br>" : "") + '<a href="articulo.html#' + esc(n.id) + '" target="_blank">Abrir este artículo →</a>');
+      }
+    }
+    // 4) Copia
+    try { var rc = await fetch("data/destacadas.json", { cache: "no-store" }); if (rc.ok) linea("copia", "ok", "Existe <code>data/destacadas.json</code> (la copia para Netlify).", "Recuerda actualizarla cuando publiques algo nuevo: <code>index.html?exportar</code>."); else linea("copia", "av", "Todavía no existe <code>data/destacadas.json</code>.", "Solo hace falta para Netlify. Se crea con <code>index.html?exportar</code>."); }
+    catch (e) { linea("copia", "av", "No se pudo revisar la copia."); }
+  })();
+</script>
+</body>
+</html>
